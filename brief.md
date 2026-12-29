@@ -36,16 +36,19 @@ Checked in `origin/main` at `2b4398af`:
 
 ## Candidate directions
 
-Claude's proposal, Dec 29. Not agreed with anyone yet.
+Claude's proposal, Dec 29. Not agreed with anyone yet. A and B are in `prototypes/off-routines.html`, with controls for whose routines, the Feb 3 deadline and a Bricked phone. The version with C is in `explorations/off-routines-three-directions.html`.
 
 - **A. Quiet line and sheet.** Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
 - **B. Off routines stay on the page.** A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
-- **C. Tell people once.** A sheet the first time they open Routines after the update: the switch is gone, here's snooze, here are the ones you'd turned off. Clearest, but it interrupts, and it still needs A or B for people who close it.
+- ~~**C. Tell people once.**~~ Dropped by Vivian, Dec 29. A sheet that opened by itself on the first visit after the update.
 
 ## Already decided
 
 By the team:
 - No snooze longer than 7 days for now ("strongly leaning", Bryce, Dec 28).
+
+By Vivian, Dec 29:
+- If there's a deadline, the copy gives the date ("by Feb 3"). "30 days" and a day countdown were both tried and dropped.
 
 In Bryce's mockup, still open to change:
 - Say "snooze", not "pause".
@@ -55,7 +58,7 @@ In Bryce's mockup, still open to change:
 ## Open questions
 
 - **Do off routines need to be deleted at all?** Without a switch nobody can turn more off, so the group only shrinks. Dropping the deadline removes the harshest part of the message.
-- If there is a deadline, is it 30 days from the update or a fixed date? A fixed date is unfair to people who update late.
+- Does Feb 3 still work if the rollout moves, or for people who update late? Someone who updates on Feb 1 gets two days.
 - What happens when someone already has 8 running and wants one back?
 - Turning on a routine whose time is now: does it Brick right away?
 - Can people turn one back on while Bricked? Routines can't be edited then.
