@@ -1,0 +1,65 @@
+# Off Routines brief
+
+Started Dec 29, 2026. Keep this file short enough to read before every design session.
+
+- Linear: [P-BRK-275, Remove the routine toggle](https://linear.app/brick-app/project/remove-the-routine-toggle-ba5d78a7baa8), led by Bryce Hermsen, status Measuring
+- Slack: [#proj-snooze-schedules, Dec 28 results thread](https://brickllc.slack.com/archives/C0CJAKHH2SH/p1798486921755849)
+- Bryce's mockup: [Off routines: tappable mockup](https://claude.ai/artifact/XVTb1xvCkhdQAsUDyUjy6x) (its "Assumptions" tab lists his decisions and open questions)
+- Figma: [toggle removal variant](https://www.figma.com/design/st9QQgbSzJ92LDYEEeOIKy/Routines?node-id=3335-10132)
+
+## Goal for this round
+
+Decide what happens to routines that are already off when the on/off switch goes away for everyone on iOS, so nobody thinks Brick deleted their routines. Keep it small: Bryce sees it as added scope that slows the rollout.
+
+## Why
+
+The test removed the switch, so people snooze or delete a routine instead of leaving it off. Results two weeks after the Dec 14 restart (Bryce, Dec 28):
+
+- People still using schedules after 7 days: 95.2%, vs 87.6% with the switch.
+- Weekly retention: 91.6% vs 90.3%. Likely real, not fully significant yet.
+- No clear change in hours Bricked or total support volume. Similar trends for Brick Night.
+- 6 complaints from about 12,000 people. 3 of the 6 thought Brick had deleted their routines.
+- At 100%, about 150,000 iOS users have routines this affects. More are off than usual over the holidays.
+
+## What happens to off routines today
+
+Checked in `origin/main` at `2b4398af`:
+
+- **They're hidden, not deleted.** With the switch removed, `Schedule.shownInApp` leaves out anything that's off. The data is still there, so people already in the test can get theirs back too.
+- **Some can still be removed later, without a word.** The app allows 8 routines (6 for Brick Night). "+ Add" counts only the visible ones, but `RemoveExcessSchedulesAction`, run from `MainView`, counts hidden ones too and archives the off ones first, least recently updated first. Example: 5 on and 3 hidden, add 1, and a hidden one goes. Any promise that routines are "saved" needs this fixed. To confirm with Mark.
+- **An off routine may have no mode.** Deleting a mode turns its routines off and clears their mode (`DeleteModeAction`), so turning one back on may need a mode picked first.
+
+## What's been proposed
+
+- **Bryce's mockup:** a quiet line under the running routines, "Your inactive routines are saved. Bring them back anytime until Feb 3". It opens a sheet with checkboxes and "Reactivate". "Learn more" explains that snooze replaces the switch. After 30 days (Jan 4 to Feb 3 in the mockup) the line and any routines left are gone.
+- **PJ's feedback (Dec 28):** not enough context. It doesn't say these are routines the person turned off, or that Brick is changing how routines work. Suggests a banner or header that says so, or showing the off routines on the page with a header and a date.
+
+## Candidate directions
+
+Claude's proposal, Dec 29. Not agreed with anyone yet.
+
+- **A. Quiet line and sheet.** Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
+- **B. Off routines stay on the page.** A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
+- **C. Tell people once.** A sheet the first time they open Routines after the update: the switch is gone, here's snooze, here are the ones you'd turned off. Clearest, but it interrupts, and it still needs A or B for people who close it.
+
+## Already decided
+
+By the team:
+- No snooze longer than 7 days for now ("strongly leaning", Bryce, Dec 28).
+
+In Bryce's mockup, still open to change:
+- Say "snooze", not "pause".
+- Nothing opens by itself, and there's no last reminder before Feb 3.
+- "Snooze Schedule" is a link inside the open routine, above "Delete Schedule".
+
+## Open questions
+
+- **Do off routines need to be deleted at all?** Without a switch nobody can turn more off, so the group only shrinks. Dropping the deadline removes the harshest part of the message.
+- If there is a deadline, is it 30 days from the update or a fixed date? A fixed date is unfair to people who update late.
+- What happens when someone already has 8 running and wants one back?
+- Turning on a routine whose time is now: does it Brick right away?
+- Can people turn one back on while Bricked? Routines can't be edited then.
+- Brick Night: the off windows need the same treatment. The mockup shows only Brick routines.
+- Does the line or group show for people whose routines are all off? They're the most likely to think everything was deleted.
+- Can people find snooze for one routine? Without the switch it's hidden inside the routine.
+- Android: the test was iOS only.
