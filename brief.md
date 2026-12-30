@@ -36,7 +36,7 @@ Checked in `origin/main` at `2b4398af`:
 
 ## Candidate directions
 
-**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/snooze-button.html` together with the new way to snooze, with controls for examples of different users and a Bricked phone. `prototypes/off-routines.html` is the version before that, and is what the shared link shows. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iteration 1](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
+**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/snooze-button.html` together with the new way to snooze, with controls for examples of different users and a Bricked phone. That's also what the shared link shows ([Off routines](https://claude.ai/artifact/6AjanYsV4ZeAq7Rz6yce4K)). `explorations/off-routines.html` is the version before that. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iteration 1](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
 
 - **Quiet line.** Opens a sheet. Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
 - **Turned-off group.** Off routines stay on the page. A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
@@ -71,7 +71,7 @@ Snoozing, by Vivian and Bryce, Dec 30: **pick on the page**, in `prototypes/snoo
 - No checkboxes: a picked card is lighter with an outline, the same as a picked length. Nothing shifts when picking starts. Checkboxes were tried and dropped, since they pushed the text over.
 - Inside a routine there's only Save and Delete again.
 - Design for one to three routines and make sure eight still works: about 95% of iPhone users with a routine on have three or fewer (Snowflake, Dec 30).
-- Dropped: picking in a sheet (`explorations/snooze-button-two-directions.html`), and Snooze under Save inside a routine (three stacked buttons, still in `prototypes/off-routines.html`). Older placements: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
+- Dropped: picking in a sheet (`explorations/snooze-button-two-directions.html`), and Snooze under Save inside a routine (three stacked buttons, `explorations/off-routines.html`). Older placements: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
 
 By Vivian, Dec 29:
 - The copy gives the date ("by Feb 3"). "30 days" and a day countdown were both tried and dropped.
