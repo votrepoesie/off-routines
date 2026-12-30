@@ -36,7 +36,7 @@ Checked in `origin/main` at `2b4398af`:
 
 ## Candidate directions
 
-**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/off-routines.html`, with controls for examples of different users and a Bricked phone. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iterations](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
+**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/off-routines.html`, with controls for examples of different users and a Bricked phone. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iteration 1](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
 
 - **Quiet line.** Opens a sheet. Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
 - **Turned-off group.** Off routines stay on the page. A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
@@ -50,19 +50,21 @@ By the team:
 By Vivian and Bryce, squad check-in, Dec 30:
 - The copy says snooze replaces the on/off switch, then to turn routines on by a date to keep them.
 - The date stays on the Routines page. The reasons for the change go behind an info icon, so only people who want them see them.
-- People can snooze one routine from inside it, not from the Routines page. Delete still offers snooze, but isn't the only way in. Revisit if people complain.
+- Delete still offers snooze, but isn't the only way in.
+- ~~People can snooze one routine from inside it, not from the Routines page.~~ Replaced the same day, see "Snoozing" below.
 - An icon hints that the group is going away: an hourglass, not a clock (clocks mean other things in the app) and not an alert.
 
 By Vivian, Dec 30:
 - Turned-off routines are phased out for certain. Keeping them for good was considered and dropped.
 
-By Vivian, Dec 30, inside a routine:
-- Snooze is a wide grey button under Save, labelled "Snooze Schedule" to match Save Schedule and Delete Schedule. No icon. Once snoozed it says when it ends ("Snoozed until 2:15 pm").
-- Why a button: snoozing is an action that doesn't need saving, so it should look different from the settings above it.
-- Why under Save: it was fully visible in all 96 layout tests, against 48 of 96 under the days, where small phones cut it off or hide it. This was tested in the HTML rebuild, not the real app, and not with people.
-- It makes three buttons in a stack, which Vivian and Bryce were unsure about in the check-in. Bryce hasn't seen this version yet.
-- For the build: long snooze dates wrap at large text sizes, so the label needs 12 of space above and below. The app's `SecondaryButtonStyle` doesn't add that itself.
-- Dropped: a row, a small button, next to Save, next to Delete (made Delete as strong as Snooze), top left, the top of the page (name and times come first), under the days. Earlier versions: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
+Snoozing, by Vivian and Bryce, Dec 30: **pick on the page**, in `prototypes/snooze-button.html`. Wireframes: [Iteration 2](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa3).
+- The snooze button at the top right of Routines is the way in. The cards get checkboxes, all picked to start, so people uncheck what they want to keep running. "None" at the top right clears them.
+- Lengths sit at the bottom with 1 hour already picked, and a Snooze button starts it. An earlier version started as soon as a length was tapped, but it looked like there was no next step.
+- All routines for an hour takes 2 taps. Just one of three takes 4 (None, the card, Snooze). A day or week adds one. With only one routine it's always 2 or 3.
+- Why: people pick from their own cards, with the times in view.
+- Inside a routine there's only Save and Delete again.
+- Design for one to three routines and make sure eight still works: about 95% of iPhone users with a routine on have three or fewer (Snowflake, Dec 30).
+- Dropped: picking in a sheet (`explorations/snooze-button-two-directions.html`), and Snooze under Save inside a routine (three stacked buttons, still in `prototypes/off-routines.html`). Older placements: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
 
 By Vivian, Dec 29:
 - The copy gives the date ("by Feb 3"). "30 days" and a day countdown were both tried and dropped.
@@ -79,7 +81,8 @@ In Bryce's mockup, still open to change:
 - Can people turn one back on while Bricked? Routines can't be edited then.
 - Brick Night: the off windows need the same treatment. The mockup shows only Brick routines.
 - Does the line or group show for people whose routines are all off? They're the most likely to think everything was deleted.
-- If someone edits a routine and then snoozes it before saving, are the edits lost? In the app, starting a snooze from Delete closes the page without saving. To confirm with Mark.
+- Picking cards on the page is new to the app. How much work is it? To confirm with Mark.
+- People are used to going to the card to turn a routine off. Will they find the snooze button in the corner?
 - The "Overlapping schedules" banner still says "If both are on" and "If multiple are on", which needs new words once there's no switch.
 - The app has no hourglass icon. The one in the prototype is drawn to match the app's clock and needs adding to the design system.
 - Android: the test was iOS only.
