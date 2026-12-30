@@ -36,7 +36,7 @@ Checked in `origin/main` at `2b4398af`:
 
 ## Candidate directions
 
-**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/off-routines.html`, with controls for examples of different users and a Bricked phone. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iteration 1](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
+**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/snooze-button.html` together with the new way to snooze, with controls for examples of different users and a Bricked phone. `prototypes/off-routines.html` is the version before that, and is what the shared link shows. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iteration 1](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
 
 - **Quiet line.** Opens a sheet. Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
 - **Turned-off group.** Off routines stay on the page. A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
@@ -56,6 +56,10 @@ By Vivian and Bryce, squad check-in, Dec 30:
 
 By Vivian, Dec 30:
 - Turned-off routines are phased out for certain. Keeping them for good was considered and dropped.
+
+"Why the switch is gone" sheet, from Bryce's notes, Dec 30:
+- Each point has an icon on the left, laid out like the Brick Night setup tips. The third uses the snooze button's own icon.
+- The second point is about what people get, not what we measured: "Habits stick better. In our test, more people kept their routines going." Bryce suggested something like more consistent digital health improvement, but the test showed no clear change in hours Bricked. Bryce hasn't seen the wording yet.
 
 Snoozing, by Vivian and Bryce, Dec 30: **pick on the page**, in `prototypes/snooze-button.html`. Wireframes: [Iteration 2](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa3).
 - The snooze button at the top right of Routines is the way in. The cards become the choices, all picked to start, so people tap any they want to keep running. "None" at the top right clears them.
