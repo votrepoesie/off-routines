@@ -59,7 +59,9 @@ By Vivian, Dec 30:
 
 "Why the switch is gone" sheet, from Bryce's notes, Dec 30:
 - Each point has an icon on the left, laid out like the Brick Night setup tips. The third uses the snooze button's own icon.
-- The second point is about what people get, not what we measured: "Habits stick better. In our test, more people kept their routines going." Bryce suggested something like more consistent digital health improvement, but the test showed no clear change in hours Bricked. Bryce hasn't seen the wording yet.
+- It opens with "Habits stick better without it", then the test result in words: "In our study, more people were still using their routines a week later." No numbers in the copy (Vivian): the app doesn't usually show them. Bryce suggested something like more consistent digital health improvement, but the test showed no clear change in hours Bricked.
+- The title makes the point and the line under it adds something new: the test result, what snooze does differently, how to use it.
+- Bryce hasn't seen the wording yet.
 
 Snoozing, by Vivian and Bryce, Dec 30: **pick on the page**, in `prototypes/snooze-button.html`. Wireframes: [Iteration 2](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa3).
 - The snooze button at the top right of Routines is the way in. The cards become the choices, all picked to start, so people tap any they want to keep running. "None" at the top right clears them.
@@ -80,6 +82,7 @@ In Bryce's mockup, still open to change:
 
 ## Open questions
 
+- What happens to turned-off routines after Feb 3: deleted, or hidden? The page only hints at it ("To keep these, turn them on by Feb 3"). If they're deleted, say so on the page, since 3 of the 6 complaints came from people who thought Brick had deleted their routines.
 - Does Feb 3 still work if the rollout moves, or for people who update late? Someone who updates on Feb 1 gets two days.
 - What happens when someone already has 8 running and wants one back?
 - Turning on a routine whose time is now: does it Brick right away?

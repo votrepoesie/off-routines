@@ -257,10 +257,10 @@ const when = r => `${at(r.start)} - ${at(r.end)}&nbsp; ·&nbsp; <span class="nw"
 /* ── Words. Everything that changes with the number of routines is here ── */
 const W = {
   group: l => `Snooze replaces the on/off&nbsp;switch. ${l.length === 1 ? 'To keep this one, turn it on by Feb&nbsp;3.' : 'To keep these, turn them on by Feb&nbsp;3.'}`,
-  /* The test showed more people kept using routines, with no clear change in hours Bricked, so the second point is about the habit */
-  why: () => [[SLASH, 'Off is easy to forget', 'It’s easy to turn a routine off and never turn it back on. A snoozed one starts again on its&nbsp;own.'],
-    [DONE, 'Habits stick better', 'In our test, more people kept their routines&nbsp;going.'],
-    [CLOCK, 'Snooze when you need a break', 'Tap this icon at the top right of Routines to choose which routines and how&nbsp;long.']],
+  /* 95.2% vs 87.6% still using schedules after 7 days (Bryce, Dec 28). No clear change in hours Bricked, so don't claim one */
+  why: () => [[DONE, 'Habits stick better without it', 'In our study, more people were still using their routines a week&nbsp;later.'],
+    [SLASH, 'Off is easy to forget', 'A snooze ends on its own, so your routine always comes&nbsp;back.'],
+    [CLOCK, 'Snooze when you need a break', 'Tap this icon at the top right. You can snooze one routine, a few or all of&nbsp;them.']],
   limit: r => `You’ve reached the ${LIMIT[pool(r)]} routine limit. Delete one to turn this&nbsp;on.`,
   bricked: 'Not available while&nbsp;Bricked' };   // NotAvailableWhileBrickedTip.swift
 
