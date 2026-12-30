@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snooze button</title>
-<meta name="claude:search" content="Interactive phone prototype of the Routines page in the Brick iOS app. Tapping the snooze button turns the routine cards into checkboxes, so people can snooze one routine, a few or all of them for an hour, a day or a week. A sidebar switches between example routine lists, and between Unbricked and Bricked.">
+<meta name="claude:search" content="Interactive phone prototype of the Routines page in the Brick iOS app. Tapping the snooze button lets people pick routine cards on the page, to snooze one routine, a few or all of them for an hour, a day or a week. A sidebar switches between example routine lists, and between Unbricked and Bricked.">
 <!-- Snoozing from the snooze button: the cards on the page become the picker. Wireframes are in Paper, page "Iteration 2".
      The version that compares this with picking in a sheet is explorations/snooze-button-two-directions.html.
      Built on off-routines.html, which has the earlier version with snooze inside a routine.
@@ -178,11 +178,9 @@
   .gcard { display: flex; gap: 8px; padding: 16px 20px; margin-bottom: 40px; border-radius: 12px; background: var(--surface-strong); box-shadow: 0 2px 4px var(--shadow-md); }
   .gcard > svg { width: 20px; height: 20px; color: var(--warning); } .gcard .tx { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
   .card.half { opacity: .5; }
-  /* pick on the page. Selected card: the selected option in SnoozeRoutinesSheet.swift. Box: CheckBox.swift */
+  /* pick on the page. Selected card: the selected option in SnoozeRoutinesSheet.swift. */
   .card.pk { background: var(--surface-muted); } .card.pk.sel { background: var(--surface-strong); box-shadow: 0 0 0 1px var(--fg), inset 0 0 0 1px var(--fg); }
-  .card.pk .main, .card.pk .foot { padding-left: 56px; } .card.pk .foot { pointer-events: none; } .card.pk .nm svg { display: none; }
-  .chk { position: absolute; left: 20px; top: 20px; width: 20px; height: 20px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--border-strong); color: var(--on-primary); padding: 2px; pointer-events: none; } .chk svg { width: 16px; height: 16px; display: none; }
-  .sel .chk { background: var(--primary); box-shadow: none; } .sel .chk svg { display: block; }
+  .card.pk .foot { pointer-events: none; } .card.pk .nm svg { display: none; }
   .scroll:has(~ .pbar) { padding-bottom: 236px; }
   .pbar { position: absolute; inset: auto 0 0; z-index: 5; padding: 44px 24px 34px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(transparent, var(--canvas) 40px); }
   .pbar .say { display: flex; align-items: center; justify-content: space-between; min-height: 32px; } .pbar .ls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pbar .btn.lg { flex: none; margin-top: 4px; } .pbar .lt { display: block; padding: 0; height: 48px; text-align: center; }
@@ -219,7 +217,6 @@ const HOURGLASS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
 const PAUSE = '<svg viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1.5" width="3.6" height="13" rx="1.2"/><rect x="7.4" y="1.5" width="3.6" height="13" rx="1.2"/></svg>';
 const X = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 3 12 12M15 3 3 15"/></svg>';
-const CHECK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6 4.500 8.500 10 3"/></svg>';
 const $ = id => document.getElementById(id), NB = '\u00a0';
 
 /* ── Example people. Times are minutes after midnight, days are 0 Sunday to 6 Saturday. It's Monday, Jan 4, 1:15 pm, so none is running ── */
@@ -265,7 +262,7 @@ const W = {
 /* ── Page: RoutinesViewV2. Images: BrickV2Image and BrickNightHardware_isolatedDetailed, App/Resources/Assets.xcassets ── */
 const tip = id => S.tip === id ? `<div class="tip on t-body-sm" role="status">${C.bricked ? W.bricked : W.limit(by(id))}</div>` : '';
 const card = r => { const paused = r.on && r.until, pk = S.pick && r.on, sel = pk && S.pick.has(r.id);
-  return `<div class="card ${r.on ? '' : 'off'} ${pk ? 'pk' : ''} ${sel ? 'sel' : ''} ${r.on && S.all ? 'half' : ''}" data-flip="${r.id}">${pk ? `<button class="open" type="button" role="checkbox" aria-checked="${sel}" data-a="tog" data-v="${r.id}" aria-label="${r.name}"></button><span class="chk">${CHECK}</span>` : `<button class="open" type="button" data-a="edit" data-v="${r.id}" aria-label="Edit ${r.name}"></button>`}<div class="main">
+  return `<div class="card ${r.on ? '' : 'off'} ${pk ? 'pk' : ''} ${sel ? 'sel' : ''} ${r.on && S.all ? 'half' : ''}" data-flip="${r.id}">${pk ? `<button class="open" type="button" role="checkbox" aria-checked="${sel}" data-a="tog" data-v="${r.id}" aria-label="${r.name}"></button>` : `<button class="open" type="button" data-a="edit" data-v="${r.id}" aria-label="Edit ${r.name}"></button>`}<div class="main">
     <div class="top1"><div class="nm"><span class="t-label-lg">${r.name}</span>${CHEV}</div>${r.on ? '' : `<div class="act"><button class="btn sec xs" type="button" data-a="on" data-v="${r.id}" aria-label="Turn on ${r.name}">Turn on</button>${tip(r.id)}</div>`}</div>
     <dl class="t-body-sm"><dt class="m">Active</dt><dd>${when(r)}</dd><dt class="m">Mode</dt><dd>${r.mode}</dd>${!r.on && C.kase === 'night' ? `<dt class="m">Device</dt><dd>${r.night ? 'Brick Night' : 'Brick'}</dd>` : ''}</dl></div>
     ${paused && !S.all ? `<button class="foot t-body-sm m" type="button" data-a="resume" data-v="${r.id}" ${pk ? 'tabindex="-1"' : ''} aria-label="Snoozed ${until(r.until)}. End the snooze">${PAUSE}<span>Snoozed ${until(r.until)}</span></button>` : ''}</div>`; };
@@ -310,7 +307,10 @@ const show = (el, dim, on) => { $(el).classList.toggle('on', on); $(dim).classLi
 const band = () => $('under').querySelector('.bar').classList.toggle('under', $('under').querySelector('.scroll').scrollTop > 4);   // the first card starts 4 below the header
 $('under').addEventListener('scroll', band, true);
 let picking = false;
+/* Picking or unpicking a card fades its fill and outline instead of snapping */
+const looks = () => new Map([...$('under').querySelectorAll('.card')].map(e => { const c = getComputedStyle(e); return [e.dataset.flip, { backgroundColor: c.backgroundColor, boxShadow: c.boxShadow }]; }));
 const draw = (move = false) => {
+  const before = looks();
   const was = spots(), top = $('under').querySelector('.scroll')?.scrollTop || 0, f = document.activeElement?.dataset;
   const key = f?.a && $('phone').contains(document.activeElement) ? `[data-a="${f.a}"]${f.v ? `[data-v="${f.v}"]` : ''}` : null;
   $('phone').classList.toggle('bricked', C.bricked); $('under').innerHTML = page();
@@ -318,6 +318,8 @@ const draw = (move = false) => {
   if (move && !calm.matches) $('under').querySelectorAll('[data-flip]').forEach(e => { const y = was.get(e.dataset.flip);
     if (y == null) { e.animate([{ transform: 'translateY(30px)' }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(0.01,0.25,0.13,1)' }); e.animate([{ opacity: 0 }, { opacity: 1 }], 150); }
     else if (y !== e.offsetTop) e.animate([{ transform: `translateY(${y - e.offsetTop}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.66,0,0.34,1)' }); });
+  if ((S.pick || picking) && !calm.matches && !$('phone').classList.contains('still')) looks().forEach((l, id) => { const b = before.get(id);
+    if (b && (b.boxShadow !== l.boxShadow || b.backgroundColor !== l.backgroundColor)) $('under').querySelector(`.card[data-flip="${id}"]`).animate([b, l], { duration: 200, easing: 'ease-out' }); });
   if (S.edit) $('edit').innerHTML = EDIT();
   if (!!S.pick !== picking) { picking = !!S.pick; if (!calm.matches && !$('phone').classList.contains('still')) slide(picking); }
   if (S.sheet) { const o = $('hug').querySelector('.opts')?.scrollTop || 0; $('hug').innerHTML = HUG[S.sheet](); const l = $('hug').querySelector('.opts'); if (l) l.scrollTop = o; }
@@ -328,10 +330,8 @@ const draw = (move = false) => {
   side(); };
 
 const IOS = 'cubic-bezier(.32,.72,0,1)';
-/* In and out of picking: the cards make room for the boxes, and the bottom swaps */
+/* In and out of picking: the cards stay put and only their look changes, and the bottom swaps */
 const slide = inn => { const q = s => $('under').querySelectorAll(s);
-  q('.card:not(.off) .top1, .card:not(.off) dl, .card:not(.off) .foot > *').forEach(e => e.animate([{ transform: `translateX(${inn ? -36 : 36}px)` }, { transform: 'none' }], { duration: 400, easing: IOS }));
-  q('.chk').forEach(e => { e.animate([{ transform: 'scale(.45)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: IOS }); });
   q('.pbar, .tabbar, .accessory').forEach(e => { e.animate([{ transform: 'translateY(40px)' }, { transform: 'none' }], { duration: 450, easing: IOS }); e.animate([{ opacity: 0 }, { opacity: 1 }], 180); });
   q('.bar > :not(i)').forEach(e => e.animate([{ opacity: 0 }, { opacity: 1 }], 200)); };
 

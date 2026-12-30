@@ -58,10 +58,11 @@ By Vivian, Dec 30:
 - Turned-off routines are phased out for certain. Keeping them for good was considered and dropped.
 
 Snoozing, by Vivian and Bryce, Dec 30: **pick on the page**, in `prototypes/snooze-button.html`. Wireframes: [Iteration 2](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa3).
-- The snooze button at the top right of Routines is the way in. The cards get checkboxes, all picked to start, so people uncheck what they want to keep running. "None" at the top right clears them.
+- The snooze button at the top right of Routines is the way in. The cards become the choices, all picked to start, so people tap any they want to keep running. "None" at the top right clears them.
 - Lengths sit at the bottom with 1 hour already picked, and a Snooze button starts it. An earlier version started as soon as a length was tapped, but it looked like there was no next step.
 - All routines for an hour takes 2 taps. Just one of three takes 4 (None, the card, Snooze). A day or week adds one. With only one routine it's always 2 or 3.
 - Why: people pick from their own cards, with the times in view.
+- No checkboxes: a picked card is lighter with an outline, the same as a picked length. Nothing shifts when picking starts. Checkboxes were tried and dropped, since they pushed the text over.
 - Inside a routine there's only Save and Delete again.
 - Design for one to three routines and make sure eight still works: about 95% of iPhone users with a routine on have three or fewer (Snowflake, Dec 30).
 - Dropped: picking in a sheet (`explorations/snooze-button-two-directions.html`), and Snooze under Save inside a routine (three stacked buttons, still in `prototypes/off-routines.html`). Older placements: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
@@ -81,6 +82,7 @@ In Bryce's mockup, still open to change:
 - Can people turn one back on while Bricked? Routines can't be edited then.
 - Brick Night: the off windows need the same treatment. The mockup shows only Brick routines.
 - Does the line or group show for people whose routines are all off? They're the most likely to think everything was deleted.
+- Without checkboxes, do people see they can unpick a card? Ask someone to snooze only Bedtime and watch.
 - Picking cards on the page is new to the app. How much work is it? To confirm with Mark.
 - People are used to going to the card to turn a routine off. Will they find the snooze button in the corner?
 - The "Overlapping schedules" banner still says "If both are on" and "If multiple are on", which needs new words once there's no switch.
