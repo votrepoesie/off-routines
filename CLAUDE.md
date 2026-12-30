@@ -46,6 +46,7 @@ Checked against `origin/main` at `2b4398af` (Dec 22, 2026).
 
 - New phone prototypes use `/proto-layout`: a controls sidebar with the phone centered in the rest of the window.
 - Commit straight to `main`, no branches, and only when asked. Never push.
+- Commits are the version history of the design. Say what changed in the design or the spec, and why, in plain words: options added or dropped, copy, decisions. Leave out code details.
 - No Claude artifacts by default. `/share` publishes a page and `/update` refreshes it at the same link.
 - Copy: no orphans. Join the last two words with `&nbsp;` in HTML or `\u00a0` in JS strings.
 - Tentative or conditional states use the same color faded or desaturated, never outlines, dashes or stripes.
