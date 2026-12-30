@@ -69,6 +69,6 @@ In Bryce's mockup, still open to change:
 - Can people turn one back on while Bricked? Routines can't be edited then.
 - Brick Night: the off windows need the same treatment. The mockup shows only Brick routines.
 - Does the line or group show for people whose routines are all off? They're the most likely to think everything was deleted.
-- Where does snooze sit inside a routine: a row under the days, the word "Snooze" at the top left, or a clock icon at the top left? All three are in the prototype. Claude expects the row to be easiest to find and use, and the clock hardest, because the same icon means "Snooze all routines" on the Routines page. Not tested yet.
+- What does snooze look like inside a routine? In the prototype: a row under the days, a wide secondary button, a small secondary button in a row, or a secondary button next to Save. Vivian leans towards keeping it in the page (Dec 30). The top-left versions are in `explorations/off-routines-snooze-top-left.html`: the clock means "Snooze all routines" on the Routines page, and that corner is usually Back. Nothing tested yet.
 - The app has no hourglass icon. The one in the prototype is drawn to match the app's clock and needs adding to the design system.
 - Android: the test was iOS only.

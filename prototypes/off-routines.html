@@ -150,7 +150,8 @@
   .hug { display: flex; flex-direction: column; max-height: 790px; } .hug .opts { overflow-y: auto; scrollbar-width: none; padding-bottom: 2px; } .hug .opts p { text-wrap: pretty; } .hug .opts p + p { margin-top: -8px; } .hug .opts .opt { flex: none; }
   .gh .hd { display: flex; align-items: center; gap: 8px; min-height: 40px; } .gh .hd .t-heading { flex: 1; } .gh .hg { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--secondary); } .gh .hg svg { width: 22px; height: 22px; }
   .ib { width: 44px; height: 44px; margin: -2px -10px -2px 0; display: grid; place-items: center; color: var(--fg-muted); border-radius: 50%; } .ib:active { opacity: .5; } .ib svg { width: 22px; height: 22px; }
-  .sheet .nav .gbtn.word { width: auto; padding: 0 18px; border-radius: 99px; }
+  .snzb { margin-top: 20px; gap: 8px; } .snzb svg { width: 20px; height: 20px; } .srow.has:active { opacity: 1; } .srow.has { padding: 13px 16px 13px 24px; }
+  .pair { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .srow { width: 100%; margin-top: 20px; display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-radius: 99px; background: var(--surface); } .srow:active { opacity: .7; } .srow > span { flex: 1; } .srow svg { width: 20px; height: 20px; } .srow svg:last-child { width: 16px; height: 16px; color: var(--fg-muted); }
   .why { padding: 24px 32px 8px; display: flex; flex-direction: column; gap: 16px; } .why p { text-wrap: pretty; }
   .big .end p { text-align: center; } .bricked .days b.on { color: var(--on-primary); }
@@ -251,17 +252,23 @@ const page = () => `${STATUS}<div class="bar"><span class="t-heading" role="head
   <nav class="tabbar glass">${TABS.map(([i, t]) => `<div class="tab ${i === 'routines' ? 'sel' : ''}"><span>${ICONS[i]}</span><span>${t}</span></div>`).join('')}</nav>`;
 
 /* ── Sheets ── */
-const nav = (t, left = '') => `<div class="nav">${t}${left}<button class="gbtn glass" type="button" data-a="close" aria-label="Close">${X}</button></div>`;
+const nav = t => `<div class="nav">${t}<button class="gbtn glass" type="button" data-a="close" aria-label="Close">${X}</button></div>`;
 const HUG = {
   why: () => `${nav('Why the switch is gone')}<div class="why">${W.why().map(t => `<p class="t-body">${t}</p>`).join('')}</div><div class="acts"><button class="btn pri lg" type="button" data-a="close">Got it</button></div>`,   // laid out like OverlappingExplainerView.swift
   snooze: () => `${nav('Snooze')}<div class="opts" role="radiogroup" aria-label="How long"><p class="t-body m">Your routine won’t Brick your phone until after your selected&nbsp;time.</p>
     ${LENGTHS.map(([t, m], i) => `<button class="opt" type="button" role="radio" aria-checked="${S.len === i}" data-a="len" data-v="${i}"><span class="t-label">${t}</span><span class="t-body-sm m">${until(NOW + m).replace('u', 'U')}</span></button>`).join('')}</div>
     <div class="acts"><button class="btn pri lg" type="button" data-a="snoozed">Snooze</button>${S.del ? '<button class="btn sec lg" type="button" data-a="ask">Delete this routine</button>' : by(S.edit).until ? '<button class="btn sec lg" type="button" data-a="unsnooze">End snooze</button>' : ''}</div>` };
+/* Ways to show snooze inside a routine. The buttons are SecondaryButtonStyle, large and extra small */
+const SNOOZE = {
+  row: r => `<button class="srow t-label-sm" type="button" data-a="snooze">${CLOCK}<span>${r.until ? `Snoozed ${until(r.until)}` : 'Snooze this routine'}</span>${CHEV}</button>`,
+  full: r => `<button class="btn sec lg snzb" type="button" data-a="snooze">${CLOCK}${r.until ? `Snoozed ${until(r.until)}` : 'Snooze this routine'}</button>`,
+  small: r => `<div class="srow has t-label-sm"><span>${r.until ? `Snoozed ${until(r.until)}` : 'Need a break?'}</span><button class="btn sec xs" type="button" data-a="snooze">${r.until ? 'Change' : 'Snooze'}</button></div>`,
+  side: () => '' };   // sits next to Save, below
 const EDIT = () => { const r = by(S.edit), row = (a, b) => `<div><span class="t-label-sm m">${a}</span><span class="t-label-sm">${b}</span></div>`, pill = (a, b) => row(a, b).replace('<div>', '<div class="pill">'), room = r.on || roomFor(r);
-  return `${nav('Edit schedule', r.on && C.snz !== 'row' ? `<button class="gbtn glass back ${C.snz === 'word' ? 'word t-label-sm' : ''}" type="button" data-a="snooze" aria-label="Snooze this routine">${C.snz === 'word' ? 'Snooze' : CLOCK}</button>` : '')}<div class="body">${pill('Name', r.name)}<div class="box">${row('Starts', at(r.start).toUpperCase())}${row('Ends', at(r.end).toUpperCase())}</div>${pill('Brick Mode', r.mode)}
+  return `${nav('Edit schedule')}<div class="body">${pill('Name', r.name)}<div class="box">${row('Starts', at(r.start).toUpperCase())}${row('Ends', at(r.end).toUpperCase())}</div>${pill('Brick Mode', r.mode)}
     <div class="days"><div><span class="t-label-sm m">Repeat</span><span class="t-body-sm m">${days(r.days)}</span></div><div>${[...'SMTWTFS'].map((d, i) => `<b class="${r.days.includes(i) ? 'on' : ''}">${d}</b>`).join('')}</div></div>
-    ${r.on && (C.snz === 'row' || r.until) ? `<button class="srow t-label-sm" type="button" data-a="snooze">${CLOCK}<span>${r.until ? `Snoozed ${until(r.until)}` : 'Snooze this routine'}</span>${CHEV}</button>` : ''}</div>
-    <div class="end">${r.on ? `<button class="btn pri lg" type="button" data-a="close">Save Schedule</button>`
+    ${r.on ? SNOOZE[C.snz](r) : ''}</div>
+    <div class="end">${r.on ? (C.snz === 'side' ? `${r.until ? `<p class="t-body-sm m">Snoozed ${until(r.until)}</p>` : ''}<div class="pair"><button class="btn sec lg" type="button" data-a="snooze">${r.until ? 'Change snooze' : 'Snooze'}</button><button class="btn pri lg" type="button" data-a="close">Save</button></div>` : '<button class="btn pri lg" type="button" data-a="close">Save Schedule</button>')
       : `${room ? '' : `<p class="t-body-sm m">${W.limit(r)}</p>`}<button class="btn pri lg" type="button" data-a="on" data-v="${r.id}" ${room ? '' : 'disabled'}>Turn on</button>`}<button class="del t-label-sm" type="button" data-a="delete">Delete Schedule</button></div>`; };
 const ALERT = () => `<h3>Delete “${by(S.edit).name}”?</h3><div><button type="button" data-a="no">Dismiss</button><button class="red" type="button" data-a="yes">Delete</button></div>`;
 
@@ -311,7 +318,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySele
 
 /* ── Sidebar ── */
 const btns = (id, opts, cur) => { $(id).innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${t}</button>`).join(''); };
-const side = () => { btns('cases', Object.entries(CASES).map(([k, c]) => [k, c[0]]), C.kase); btns('dls', [[true, 'Until Feb 3'], [false, 'For good']], C.dl); btns('snz', [['row', 'Row in the page'], ['word', 'Top left, word'], ['top', 'Top left, clock']], C.snz); btns('bricks', [[false, 'Unbricked'], [true, 'Bricked']], C.bricked);
+const side = () => { btns('cases', Object.entries(CASES).map(([k, c]) => [k, c[0]]), C.kase); btns('dls', [[true, 'Until Feb 3'], [false, 'For good']], C.dl); btns('snz', [['row', 'Row in the page'], ['full', 'Wide button in the page'], ['small', 'Small button in a row'], ['side', 'Next to Save']], C.snz); btns('bricks', [[false, 'Unbricked'], [true, 'Bricked']], C.bricked);
   $('label').textContent = !off().length ? 'Nothing left turned off' : 'Tap Turn on, or tap a card to open it'; };
 const load = () => { S = fresh(); $('phone').classList.add('still'); draw(); $('under').querySelector('.scroll').scrollTop = 0; $('phone').offsetWidth; $('phone').classList.remove('still'); };
 const set = (id, key, parse = v => v) => $(id).addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; C[key] = parse(b.dataset.v); load(); $(id).querySelector(`[data-v="${b.dataset.v}"]`).focus(); });
@@ -356,8 +363,8 @@ const fit = () => { const w = $('wrap'), c = $('content'); if (!c.clientHeight) 
   w.style.zoom = Math.min(1, (c.clientHeight - 64) / (w.offsetHeight + 24), (c.clientWidth - 64) / (w.offsetWidth + 24)); };
 addEventListener('resize', fit);
 
-// links can open a version: ?case=full&keep=1&bricked=1&snooze=top, or ?view=map
-const q = new URLSearchParams(location.search); if (CASES[q.get('case')]) C.kase = q.get('case'); if (q.has('keep')) C.dl = false; if (q.has('bricked')) C.bricked = true; if (['top', 'word'].includes(q.get('snooze'))) C.snz = q.get('snooze');
+// links can open a version: ?case=full&keep=1&bricked=1&snooze=full, or ?view=map
+const q = new URLSearchParams(location.search); if (CASES[q.get('case')]) C.kase = q.get('case'); if (q.has('keep')) C.dl = false; if (q.has('bricked')) C.bricked = true; if (SNOOZE[q.get('snooze')]) C.snz = q.get('snooze');
 load(); fit(); if (q.get('view') === 'map') view('map');
 </script>
 </body>

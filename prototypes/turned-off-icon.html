@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turned off icon: three versions</title>
+<!-- Throwaway copy of off-routines.html for comparing the hourglass. Delete once one is picked. -->
+<!-- What happens to routines that are already off when the on/off switch goes away. See ../brief.md.
+     The Routines page, edit and snooze sheets come from take-back-your-time/reference/snooze.html, rebuilt from app-apple's RoutinesViewV2.
+     Not wired up: + Add, Snooze all, the Brick button, the other tabs, and changing fields inside Edit schedule. -->
+<style>
+  /* Outfit, the app's font: Modules/DesignSystem/Resources/Fonts */
+  @font-face { font-family: "Outfit"; src: url(../assets/fonts/Outfit-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: "Outfit"; src: url(../assets/fonts/Outfit-Medium.ttf); font-weight: 500; }
+  :root { --font: "Outfit", system-ui, sans-serif; --sys: -apple-system, "SF Pro Text", system-ui, sans-serif;
+          --smooth: cubic-bezier(.25,.1,.25,1); --ios: cubic-bezier(.32,.72,0,1);
+          --page-fg: #282828; --page-muted: #6f6a6a; --page-fill: #ebe8e7; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #ecebe9; font-family: var(--font); color: var(--page-fg); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+  svg, img { display: block; flex: none; }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid #017afe; outline-offset: 2px; }
+
+  /* page shell, from /proto-layout */
+  .shell { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: calc(100vh - 52px); }
+  .side { overflow-y: auto; padding: 24px 20px 32px; background: #f6f5f3; border-right: 1px solid rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 10px; }
+  .side h2 { margin: 14px 4px 0; font-weight: 500; font-size: 13px; line-height: 18px; color: var(--page-muted); } .side h2:first-child { margin-top: 0; }
+  .content { overflow: hidden; display: grid; place-items: center; padding: 32px; }
+  .ver { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .ver h1 { margin: 0; font-weight: 500; font-size: 15px; line-height: 20px; color: var(--page-muted); }
+  .reset { font-size: 13px; color: var(--page-muted); background: rgba(0,0,0,.05); padding: 7px 14px; border-radius: 99px; }
+  @media (max-width: 760px) { .shell { grid-template-columns: 1fr; height: auto; } .side { border-right: 0; border-bottom: 1px solid rgba(0,0,0,.06); } .content { height: 100vh; height: 100dvh; } }
+  .panel { background: #fff; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .panel p { font-size: 14px; line-height: 20px; color: var(--page-muted); text-wrap: pretty; }
+  .list, .seg { display: grid; gap: 6px; } .seg { grid-template-columns: 1fr 1fr; }
+  .list button, .seg button { font-size: 14px; line-height: 18px; padding: 10px 12px; border-radius: 10px; background: var(--page-fill); transition: background-color 150ms ease, color 150ms ease; }
+  .seg button { text-align: center; }
+  .list button[aria-pressed=true], .seg button[aria-pressed=true] { background: var(--page-fg); color: #fff; }
+  .seg button:disabled { opacity: .45; cursor: default; }
+
+  /* ── Phone. Colors: SemanticColors.swift, NormalThemeColors and MonitoredThemeColors (while Bricked) ── */
+  .phone { position: relative; flex: none; width: 402px; height: 874px; border-radius: 56px; overflow: hidden;
+           box-shadow: 0 0 0 10px #1e1e1e, 0 0 0 11px #3a3a3a, 0 30px 80px rgba(0,0,0,.25);
+           --canvas: #d9d4d3; --surface: #e4e0e0; --surface-muted: #e1dedd; --surface-strong: #ededed;
+           --fg: #282828; --fg-muted: #7a7374; --warning: #866034; --border: rgba(0,0,0,.08); --border-strong: rgba(0,0,0,.16);
+           --primary: #282828; --primary-down: #232323; --on-primary: #fff; --secondary: rgba(0,0,0,.08); --secondary-down: rgba(0,0,0,.16);
+           --shadow-md: rgba(0,0,0,.16); --accent: #017afe; --track: rgba(120,120,128,.2); --sel: rgba(0,0,0,.07);
+           --glass: rgba(244,241,240,.58); --glass-edge: rgba(255,255,255,.7);
+           background: var(--canvas); color: var(--fg); user-select: none; -webkit-user-select: none; transition: background-color .5s var(--smooth), color .5s var(--smooth); }
+  .phone.bricked { --canvas: #282828; --surface: #333; --surface-muted: #2f2f2f; --surface-strong: #383838;
+           --fg: #fff; --fg-muted: #9b9495; --warning: #b58243; --border: rgba(255,255,255,.08); --border-strong: rgba(255,255,255,.16);
+           --primary: #e1dedd; --primary-down: #fff; --on-primary: #282828; --secondary: rgba(255,255,255,.1); --secondary-down: rgba(255,255,255,.2);
+           --shadow-md: rgba(0,0,0,.3); --track: rgba(120,120,128,.36); --sel: rgba(255,255,255,.12);
+           --glass: rgba(60,60,60,.55); --glass-edge: rgba(255,255,255,.14); }
+  /* The pointer is a finger over the phone. Prototype only */
+  .phone, .phone * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='12' fill='rgba(120,120,120,.38)' stroke='rgba(0,0,0,.22)'/%3E%3C/svg%3E") 14 14, pointer !important; }
+
+  /* text styles: SemanticTextStyles.swift */
+  .t-heading { font-size: 20px; line-height: 25.2px; letter-spacing: -.2px; }
+  .t-label-lg { font-weight: 500; font-size: 18px; line-height: 22.7px; }
+  .t-label { font-weight: 500; font-size: 16px; line-height: 20.2px; }
+  .t-label-sm { font-weight: 500; font-size: 14px; line-height: 17.6px; }
+  .t-body { font-size: 16px; line-height: 23.2px; }
+  .t-body-sm { font-size: 14px; line-height: 17.6px; }
+  .m { color: var(--fg-muted); }
+
+  .status { pointer-events: none; position: absolute; inset: 0 0 auto; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 4px 32px 0 48px; z-index: 40; font-family: var(--sys); font-weight: 600; font-size: 17px; }
+  .status .di { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 100px; background: #000; }
+  .status .lv { display: flex; gap: 6px; align-items: center; } .status svg * { fill: currentColor; }
+  .glass { background: var(--glass); backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
+           box-shadow: inset 0 0 0 .5px var(--glass-edge), inset 0 1px 0 var(--glass-edge), 0 8px 28px rgba(0,0,0,.1); }
+  .accessory { position: absolute; left: 21px; right: 21px; bottom: 99px; width: auto; height: 48px; border-radius: 100px; z-index: 5; display: flex; align-items: center; justify-content: center; }
+  .accessory .ic { position: absolute; left: 16px; } .accessory .ic svg { width: 20px; height: 20px; }
+  .tabbar { position: absolute; left: 21px; right: 21px; bottom: 25px; height: 64px; border-radius: 100px; display: flex; padding: 4px; z-index: 5; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 100px; }
+  .tab > span:first-child { height: 24px; display: grid; place-items: center; } .tab svg { height: 22px; width: auto; }
+  .tab span + span { font-size: 11px; line-height: 14px; font-weight: 500; } .tab.sel { background: var(--sel); }
+  .gbtn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: opacity .2s; }
+  .gbtn:active { opacity: .6; } .gbtn:disabled { color: var(--fg-muted); } .gbtn:disabled svg { opacity: .5; } .gbtn[hidden] { display: none; }
+
+  /* buttons: PrimaryButtonStyle, SecondaryButtonStyle. Labels are .labelSmall at every size */
+  .btn { display: flex; align-items: center; justify-content: center; border-radius: 99px; font-weight: 500; font-size: 14px; transition: background-color .15s ease-in-out, transform .15s ease-in-out; }
+  .btn.lg { width: 100%; height: 56px; } .btn.xs { height: 32px; padding: 0 16px; width: max-content; flex: none; }
+  .btn.pri { background: var(--primary); color: var(--on-primary); } .btn.sec { background: var(--secondary); }
+  .btn.pri:active { background: var(--primary-down); } .btn.sec:active { background: var(--secondary-down); } .btn:active { transform: scale(.98); }
+
+  /* ── Routines: RoutinesViewV2 ── */
+  .bar { position: absolute; inset: 0 0 auto; z-index: 4; height: 116px; padding: 62px 16px 0; display: grid; place-items: center; background: linear-gradient(var(--canvas) 70%, transparent); }
+  .bar .gbtn { position: absolute; right: 16px; top: 66px; } .bar .t-heading { line-height: 52px; }
+  .scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding: 120px 24px 187px; } .scroll::-webkit-scrollbar { display: none; }
+  .secs { display: flex; flex-direction: column; gap: 40px; }
+  .sect { display: flex; flex-direction: column; gap: 16px; }
+  .sh-row { display: flex; align-items: center; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--border-strong); }
+  .sh-row img { width: 40px; height: 40px; object-fit: contain; } .sh-row .t-heading { flex: 1; }
+  /* card: RoutineCard.swift, radius rLg */
+  .card { position: relative; border-radius: 12px; background: var(--surface-strong); transition: opacity .35s var(--smooth), background-color .5s var(--smooth); }
+  .card .open { position: absolute; inset: 0; border-radius: 12px; }
+  .card .main { padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .card .top1 { display: flex; align-items: center; gap: 16px; min-height: 28px; } .card .nm { flex: 1; display: flex; align-items: center; gap: 4px; }
+  .nm svg { width: 16px; height: 16px; }
+  .card dl { margin: 0; display: grid; grid-template-columns: 65px 1fr; gap: 4px; } .card dd { margin: 0; }
+  .card .main > *, .card .main .nm { pointer-events: none; } .card .sw-wrap { pointer-events: auto; position: relative; }
+  .foot { position: relative; width: 100%; border-top: 1px solid var(--border); padding: 8px 20px 12px; display: flex; align-items: center; gap: 8px; } .foot[hidden] { display: none; }
+  .foot svg { width: 12px; height: 16px; color: var(--fg-muted); }
+
+  .tip { position: absolute; right: -8px; top: 40px; z-index: 6; width: max-content; padding: 12px 16px; border-radius: 22px; background: #4a4a4a; box-shadow: 0 8px 28px rgba(0,0,0,.3); opacity: 0; transform: scale(.9); transform-origin: calc(100% - 40px) 0; transition: opacity .2s, transform .2s var(--ios); pointer-events: none; }
+  .tip::before { content: ""; position: absolute; right: 34px; top: -5px; width: 12px; height: 12px; border-radius: 3px 0 0; background: inherit; transform: rotate(45deg); } .tip.on { opacity: 1; transform: none; }
+
+  /* ── Sheets ── */
+  .dim { position: absolute; inset: 0; z-index: 10; opacity: 0; visibility: hidden; transition: opacity .35s var(--smooth), visibility 0s .35s; background: linear-gradient(transparent, rgba(0,0,0,.2)), rgba(0,0,0,.14); }
+  .sheet { position: absolute; z-index: 11; background: var(--canvas); visibility: hidden; transform: translateY(calc(100% + 16px)); transition: transform .45s var(--ios), visibility 0s .45s; }
+  .dim.on { opacity: 1; visibility: visible; transition-delay: 0s; } .sheet.on { transform: none; visibility: visible; transition-delay: 0s; }
+  .sheet .nav { position: relative; height: 60px; padding-top: 16px; display: grid; place-items: center; font-size: 18px; } .sheet .nav .gbtn { position: absolute; top: 16px; right: 16px; } .sheet .nav .gbtn.back { right: auto; left: 16px; }
+  /* dynamicHeightSheet: hugs its content, floats 8 from the edges on iOS 26 */
+  /* iOS 26 sets this radius itself, concentric with the screen: 56 screen - 8 inset = 48 */
+  .hug { left: 8px; right: 8px; bottom: 8px; border-radius: 48px; z-index: 13; } .d2 { z-index: 12; }
+  .opts { padding: 16px 32px 0; display: flex; flex-direction: column; gap: 16px; } .opts p { text-align: center; margin-bottom: 8px; }
+  /* option: SnoozeRoutinesSheet.swift, radius rLg */
+  .opt { width: 100%; padding: 16px; border-radius: 12px; background: var(--surface-muted); display: flex; flex-direction: column; }
+  .opt[aria-checked=true] { background: var(--surface-strong); box-shadow: 0 0 0 1px var(--fg), inset 0 0 0 1px var(--fg); }
+  .acts { padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 12px; }
+  /* ManageScheduleView and ManageBeaconWindowView: a large sheet, 32 corners */
+  .big { left: 0; right: 0; top: 62px; bottom: 0; border-radius: 32px 32px 0 0; } .big .body { padding: 12px 24px 0; display: flex; flex-direction: column; gap: 12px; }
+  /* rows: capsules in ManageScheduleView.swift. Times box: ScheduleTimePickerView.swift, radius r2xl */
+  .pill { background: var(--surface); border-radius: 99px; padding: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .box { background: var(--surface); border-radius: 24px; padding: 24px; } .box > div { display: flex; justify-content: space-between; align-items: center; } .box > div + div { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .days { padding: 20px 8px 0; } .days > div:first-child { display: flex; justify-content: space-between; margin-bottom: 12px; } .days > div + div { display: flex; gap: 8px; }
+  .days b { flex: 1; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--fg-muted); font-weight: 500; } .days b.on { background: var(--primary); color: #fff; }
+  .big .end { position: absolute; inset: auto 24px 50px; display: flex; flex-direction: column; align-items: center; gap: 20px; } .big .end .del { padding: 4px 12px; margin: -4px 0; } .del:active { opacity: .5; }
+
+  /* system alert */
+  .alert { position: absolute; z-index: 20; left: 50%; top: 50%; width: 300px; padding: 24px 16px 16px; border-radius: 34px; background: rgba(246,244,243,.96); color: #1c1c1c; font-family: var(--sys); box-shadow: 0 16px 48px rgba(0,0,0,.22);
+           opacity: 0; visibility: hidden; transform: translate(-50%,-50%) scale(1.08); transition: opacity .2s, transform .25s var(--ios), visibility 0s .25s; }
+  .alert.on { opacity: 1; visibility: visible; transform: translate(-50%,-50%); transition-delay: 0s; } .alert h3 { margin: 0 8px; font-size: 17px; line-height: 22px; font-weight: 600; } .alert p { margin: 8px 8px 0; font-size: 15px; line-height: 20px; } .alert p:empty { display: none; }
+  .alert div { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .alert button { height: 48px; border-radius: 99px; background: rgba(120,120,128,.16); text-align: center; font-size: 17px; font-weight: 500; } .alert button:active { opacity: .6; } .alert .red { color: #d70015; } .d3 { z-index: 19; }
+
+  .still, .still * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  @media (prefers-reduced-motion: reduce) { .phone, .phone * { transition-duration: .01s !important; transition-delay: 0s !important; } }
+
+  /* ── This prototype ── */
+  .top { height: 52px; display: flex; align-items: center; gap: 6px; padding: 0 20px; background: #f6f5f3; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .top button { font-size: 14px; line-height: 18px; padding: 8px 14px; border-radius: 99px; } .top button[aria-selected=true] { background: var(--page-fg); color: #fff; }
+  [hidden] { display: none !important; } #mapHost { height: calc(100vh - 52px); padding: 16px 20px 20px; }
+  .nw { white-space: nowrap; } .btn:disabled { background: var(--secondary); color: var(--fg-muted); transform: none; }
+  /* turned off: the same card, faded. The button keeps full strength */
+  .card.off { background: var(--surface); } .card.off .nm, .card.off dl { opacity: .55; }
+  .card .main .act { position: relative; pointer-events: auto; } .card .main .act .btn { pointer-events: auto; }
+  .tip { max-width: 250px; color: #fff; right: 0; } .card:has(.tip) { z-index: 7; }
+  .gh { display: flex; flex-direction: column; gap: 6px; padding-bottom: 16px; border-bottom: 1px solid var(--border-strong); } .gh p { line-height: 20px; text-wrap: pretty; }
+  .hug { display: flex; flex-direction: column; max-height: 790px; } .hug .opts { overflow-y: auto; scrollbar-width: none; padding-bottom: 2px; } .hug .opts p { text-wrap: pretty; } .hug .opts p + p { margin-top: -8px; } .hug .opts .opt { flex: none; }
+  .gh .hd { display: flex; align-items: center; gap: 8px; min-height: 40px; } .gh .hd .t-heading { flex: 1; } .gh .hg { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--secondary); } .gh .hg svg { width: 22px; height: 22px; }
+  .ib { width: 44px; height: 44px; margin: -2px -10px -2px 0; display: grid; place-items: center; color: var(--fg-muted); border-radius: 50%; } .ib:active { opacity: .5; } .ib svg { width: 22px; height: 22px; }
+  .snzb { margin-top: 20px; gap: 8px; } .snzb svg { width: 20px; height: 20px; } .srow.has:active { opacity: 1; } .srow.has { padding: 13px 16px 13px 24px; }
+  .pair { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .srow { width: 100%; margin-top: 20px; display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-radius: 99px; background: var(--surface); } .srow:active { opacity: .7; } .srow > span { flex: 1; } .srow svg { width: 20px; height: 20px; } .srow svg:last-child { width: 16px; height: 16px; color: var(--fg-muted); }
+  .why { padding: 24px 32px 8px; display: flex; flex-direction: column; gap: 16px; } .why p { text-wrap: pretty; }
+  .big .end p { text-align: center; } .bricked .days b.on { color: var(--on-primary); }
+
+  /* ── Comparison only ── */
+  .top { display: none; } .shell { height: 100vh; } .content { padding-bottom: 84px; }
+  /* No container. Margins cancel the empty space in the icon's 24 box, so it sits flush with the text under it */
+  .hg-bare svg { width: 20px; height: 20px; margin: 0 -1px 0 -3px; }
+  .hg-bare.s16 svg { width: 16px; height: 16px; margin: 0 -1px 0 -2.500px; stroke-width: 2.400; }
+  .hg-bare.grey { color: var(--fg-muted); }
+.proto-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.proto-picker-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The slide is enabled only after first paint (data-ready), so load doesn't animate. */
+.proto-picker[data-ready] .proto-picker-highlight {
+  transition:
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+}
+
+.proto-picker-item {
+  position: relative; /* sits above the highlight */
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.proto-picker-item:active {
+  transform: scale(0.97);
+}
+
+.proto-picker-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.proto-picker-item[data-active] {
+  color: #fff;
+}
+
+.proto-picker-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-picker-replay {
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.proto-picker[data-position="top"] {
+  bottom: auto;
+  top: 24px;
+}
+</style>
+</head>
+<body>
+<div class="top" role="tablist" aria-label="View"><button type="button" role="tab" data-view="proto" aria-selected="true">Prototype</button><button type="button" role="tab" data-view="map" aria-selected="false">Screen map</button></div>
+<div class="shell" id="v-proto">
+  <aside class="side" aria-label="Prototype controls">
+    <h2>Whose routines</h2>
+    <div class="panel"><div class="list" id="cases"></div></div>
+    <h2>Turned-off routines are kept</h2>
+    <div class="panel"><div class="seg" id="dls"></div></div>
+    <h2>Snooze button in a routine</h2>
+    <div class="panel"><div class="list" id="snz"></div></div>
+    <h2>Phone</h2>
+    <div class="panel"><div class="seg" id="bricks"></div></div>
+  </aside>
+  <main class="content" id="content"><div class="ver" id="wrap">
+    <h1 id="label"></h1>
+    <div id="phoneHome"><div id="phoneWrap"><div class="phone" id="phone">
+      <div id="under"></div>
+      <div class="dim" id="dim1"></div><div class="sheet big" id="edit" role="dialog" aria-label="Edit schedule"></div>
+      <div class="dim d2" id="dim2"></div><div class="sheet hug" id="hug" role="dialog" aria-label="Routines"></div>
+      <div class="dim d3" id="dim3"></div><div class="alert" id="alert" role="alertdialog" aria-label="Delete routine"></div>
+    </div></div></div>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </div></main>
+</div>
+<div id="v-map" hidden><div id="mapHost"></div></div>
+<script src="screen-map.js"></script>
+<script>
+/* Tab bar icons: App/Resources/Assets.xcassets/TabBar. Clock: DesignSystem Icons, clock.snooze */
+const ICONS={"home": "<svg viewBox=\"0 0 52.5 55.4162\" fill=\"none\"><path d=\"M24.5 0.583008C25.537 -0.194591 26.963 -0.194675 28 0.583008L49 16.333C51.2032 17.9855 52.5 20.579 52.5 23.333V46.666C52.5 51.4984 48.5823 55.4158 43.75 55.416H8.75C3.91766 55.4158 4.12299e-06 51.4984 0 46.666V23.333C8.60823e-06 20.579 1.29693 17.9855 3.5 16.333L24.5 0.583008ZM7 20.999C6.2656 21.5498 5.83399 22.415 5.83398 23.333V46.666C5.83399 48.2767 7.13932 49.5828 8.75 49.583H16.041V32.083C16.041 30.4723 17.3473 29.1662 18.958 29.166H33.541C35.1518 29.166 36.458 30.4722 36.458 32.083V49.583H43.75C45.3607 49.5828 46.667 48.2767 46.667 46.666V23.333C46.667 22.4151 46.2343 21.5499 45.5 20.999L26.25 6.56152L7 20.999ZM21.875 49.583H30.625V35H21.875V49.583Z\" fill=\"currentColor\"/></svg>", "routines": "<svg viewBox=\"0 0 52.5 52.5\" fill=\"none\"><g><path d=\"M33.5417 17.5C35.1525 17.5 36.4583 18.8058 36.4583 20.4167V21.875C36.4583 22.6485 36.1508 23.3902 35.6038 23.9372L24.541 35H36.4583V40.8333H18.9583C17.3475 40.8333 16.0417 39.5275 16.0417 37.9167V36.4583C16.0417 35.6848 16.3492 34.9431 16.8962 34.3962L27.959 23.3333H16.0417V17.5H33.5417Z\" fill=\"currentColor\"/><path d=\"M17.5 2.91667C17.5 4.5275 18.8058 5.83333 20.4167 5.83333H32.0833C33.6942 5.83333 35 4.5275 35 2.91667V0H40.8333V2.91667C40.8333 4.5275 42.1392 5.83333 43.75 5.83333C48.5825 5.83333 52.5 9.75084 52.5 14.5833V43.75C52.5 48.5825 48.5825 52.5 43.75 52.5H8.75C3.91751 52.5 0 48.5825 0 43.75V14.5833C0 9.75084 3.91751 5.83333 8.75 5.83333C10.3608 5.83333 11.6667 4.5275 11.6667 2.91667V0H17.5V2.91667ZM8.75 11.6667C7.13917 11.6667 5.83333 12.9725 5.83333 14.5833V43.75C5.83333 45.3608 7.13917 46.6667 8.75 46.6667H43.75C45.3608 46.6667 46.6667 45.3608 46.6667 43.75V14.5833C46.6667 12.9725 45.3608 11.6667 43.75 11.6667H8.75Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/></g></svg>", "activity": "<svg viewBox=\"0 0 52.6624 52.5\" fill=\"none\"><path d=\"M5.83333 27.7852C7.74389 25.0862 9.78788 22.5425 11.9116 20.3597C16.0882 16.0669 21.2685 12.4389 26.7371 13.0253C31.624 13.5495 34.5895 17.7384 36.108 21.65C36.5779 22.8605 36.9499 24.1464 37.2274 25.4582C37.9896 24.5256 38.7879 23.5852 39.6086 22.6611C42.6779 19.2051 46.2293 15.7469 49.421 13.6149L52.6624 18.4684C50.0835 20.1911 46.9173 23.2154 43.9693 26.5348C41.0355 29.8385 38.5042 33.2199 37.1419 35.5212L31.7615 33.5303C32.2581 30.7137 31.8879 26.8964 30.6706 23.7606C29.3965 20.4786 27.6615 18.9907 26.1161 18.8245C23.5442 18.5486 20.0974 20.3113 16.0929 24.4271C12.3986 28.2242 8.82097 33.4274 5.83333 38.6914V46.6667H52.5V52.5H2.91667C1.30584 52.5 0 51.1942 0 49.5833V0H5.83333V27.7852Z\" fill=\"currentColor\"/></svg>", "settings": "<svg viewBox=\"0 0 57.1353 58.334\" fill=\"none\"><path d=\"M34.4053 0C36.016 0.000132952 37.3213 1.30624 37.3213 2.91699C37.3215 7.84743 42.6593 10.9287 46.9268 8.46582L47.0586 8.39453C48.4321 7.69195 50.1299 8.18222 50.9102 9.5332L56.7441 19.6367C57.1307 20.3065 57.2353 21.1026 57.0352 21.8496C56.8348 22.5967 56.3457 23.2344 55.6758 23.6211C51.4066 26.0858 51.4058 32.2497 55.6758 34.7158C57.0707 35.5212 57.5494 37.3052 56.7441 38.7002L50.9102 48.8037C50.5234 49.4731 49.8864 49.9619 49.1396 50.1621C48.3926 50.3621 47.5955 50.2578 46.9258 49.8711C42.6581 47.4071 37.3213 50.4873 37.3213 55.417C37.3212 57.0276 36.0159 58.3339 34.4053 58.334H22.7383C21.1278 58.3337 19.8214 57.0275 19.8213 55.417C19.8213 50.4866 14.4813 47.4039 10.209 49.8711C9.53915 50.2577 8.74219 50.3623 7.99512 50.1621C7.24813 49.9618 6.61125 49.4726 6.22461 48.8027L0.390625 38.6973C-0.414273 37.3027 0.0640293 35.5196 1.45801 34.7139C5.72762 32.2476 5.72662 26.0846 1.45898 23.6211C0.789188 23.2344 0.299885 22.5966 0.0996094 21.8496C-0.100462 21.1027 0.00421061 20.3064 0.390625 19.6367L6.22461 9.53125L6.38086 9.28809C6.77196 8.74326 7.34169 8.34716 7.99512 8.17188C8.74222 7.97163 9.53908 8.07626 10.209 8.46289C14.4819 10.9293 19.8211 7.84591 19.8213 2.91699C19.8213 1.30634 21.1277 0.000290343 22.7383 0H34.4053ZM25.3135 5.83398C23.6985 12.5615 16.6206 16.6432 9.98828 14.6777L6.73047 20.3223C11.7482 25.0824 11.7455 33.249 6.72949 38.0098L9.98828 43.6553C16.621 41.689 23.6988 45.7721 25.3135 52.5H31.8291C33.443 45.7761 40.5151 41.6914 47.1455 43.6553L50.4033 38.0137C45.3861 33.2526 45.3853 25.083 50.4033 20.3223L47.1455 14.6797C40.5144 16.6431 33.443 12.5579 31.8291 5.83398H25.3135ZM28.5752 17.5C35.0184 17.5001 40.2422 22.7237 40.2422 29.167C40.2421 35.6101 35.0183 40.8339 28.5752 40.834C22.132 40.834 16.9083 35.6102 16.9082 29.167C16.9082 22.7237 22.1319 17.5 28.5752 17.5ZM28.5752 23.334C25.3535 23.334 22.7422 25.9453 22.7422 29.167C22.7423 32.3885 25.3536 35 28.5752 35C31.7967 34.9999 34.4081 32.3885 34.4082 29.167C34.4082 25.9454 31.7968 23.3341 28.5752 23.334Z\" fill=\"currentColor\"/></svg>", "brick": "<svg viewBox=\"0 0 52.5 52.5\" fill=\"none\"><path d=\"M0 37.6921V32.7163H6.73061V37.6921C6.73061 42.1529 10.3469 45.7691 14.8077 45.7691H19.7835V52.5H14.8077C6.62959 52.5 0 45.8702 0 37.6921ZM45.7691 37.6921V32.7163H52.5V37.6921C52.5 45.8702 45.8702 52.5 37.6921 52.5H32.7163V45.7691H37.6921C42.1529 45.7691 45.7691 42.1529 45.7691 37.6921ZM0 14.8077C0 6.62959 6.62959 0 14.8077 0H19.7835V6.73061H14.8077C10.3469 6.73061 6.73061 10.3469 6.73061 14.8077V19.7835H0V14.8077ZM45.7691 14.8077C45.7691 10.3469 42.1529 6.73061 37.6921 6.73061H32.7163V0H37.6921C45.8702 0 52.5 6.62959 52.5 14.8077V19.7835H45.7691V14.8077Z\" fill=\"currentColor\"/></svg>"};
+const CLOCK = `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99999 0.666656C12.05 0.666656 15.3333 3.9499 15.3333 7.99999C15.3333 8.24694 15.3208 8.49126 15.2969 8.73241L15.2643 9.06379C15.2462 9.24699 15.0823 9.38078 14.8991 9.36262L14.2363 9.29752C14.0531 9.27936 13.9193 9.11548 13.9375 8.93228L13.97 8.6009C13.9897 8.40357 14 8.20298 14 7.99999C14 4.68628 11.3137 1.99999 7.99999 1.99999C4.68628 1.99999 1.99999 4.68628 1.99999 7.99999C1.99999 11.3137 4.68628 14 7.99999 14C8.10084 14 8.20091 13.9977 8.30012 13.9928C8.40068 13.9879 8.50116 13.9799 8.60025 13.97L8.93228 13.9368C9.11534 13.9187 9.27854 14.0526 9.29687 14.2357L9.36327 14.8991C9.38162 15.0824 9.24777 15.2461 9.06444 15.2643L8.73306 15.2969C8.61158 15.309 8.48895 15.3175 8.36588 15.3236L8.36653 15.3242C8.24502 15.3302 8.12266 15.3333 7.99999 15.3333C3.9499 15.3333 0.666656 12.05 0.666656 7.99999C0.666656 3.9499 3.9499 0.666656 7.99999 0.666656Z" fill="currentColor"/><path d="M14.6667 10.6667C14.8507 10.6668 15 10.816 15 11V11.862C15 11.9503 14.9647 12.0351 14.9023 12.0976L13.0026 14H14.6667C14.8507 14.0001 15 14.1493 15 14.3333V15C15 15.184 14.8507 15.3332 14.6667 15.3333H11.4531C11.2691 15.3332 11.1198 15.184 11.1198 15V14.138C11.1198 14.0497 11.1551 13.9648 11.2174 13.9023L13.1172 12H11.4531C11.2691 11.9999 11.1198 11.8507 11.1198 11.6667V11C11.1198 10.8159 11.2691 10.6667 11.4531 10.6667H14.6667Z" fill="currentColor"/><path d="M8.33332 3.33332C8.51742 3.33332 8.66666 3.48256 8.66666 3.66666V7.58788L11.0885 8.79882C11.2532 8.88115 11.32 9.08142 11.2376 9.24608L10.9394 9.84244C10.8571 10.0071 10.6568 10.0739 10.4922 9.99153L7.70181 8.59634C7.47596 8.48342 7.33332 8.2525 7.33332 7.99999V3.66666C7.33332 3.48256 7.48256 3.33332 7.66666 3.33332H8.33332Z" fill="currentColor"/></svg>`;
+/* info-circle, DesignSystem Icons. The app has no hourglass icon: this one is drawn to match its clock (24 box, 2 stroke) */
+const INFO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12ZM12.0098 7C12.5621 7 13.0098 7.44772 13.0098 8C13.0098 8.55228 12.5621 9 12.0098 9H12C11.4477 9 11 8.55228 11 8C11 7.44772 11.4477 7 12 7H12.0098ZM23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12Z"/><path d="M13 16.5C13 16.7761 12.7761 17 12.5 17H11.5C11.2239 17 11 16.7761 11 16.5V11.5C11 11.2239 11.2239 11 11.5 11H12.5C12.7761 11 13 11.2239 13 11.5V16.5Z"/></svg>';
+const HOURGLASS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h14M5 21.500h14M7 2.500V6.500c0 2.500 5 4 5 5.500s-5 3-5 5.500v4M17 2.500V6.500c0 2.500-5 4-5 5.500s5 3 5 5.500v4"/></svg>';
+const CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+const PAUSE = '<svg viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1.5" width="3.6" height="13" rx="1.2"/><rect x="7.4" y="1.5" width="3.6" height="13" rx="1.2"/></svg>';
+const X = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 3 12 12M15 3 3 15"/></svg>';
+const $ = id => document.getElementById(id), NB = '\u00a0';
+
+/* ── Example people. Times are minutes after midnight, days are 0 Sunday to 6 Saturday. It's Monday, Jan 4, 1:15 pm, so none is running ── */
+const LIMIT = { brick: 8, night: 6 };   // RemoveExcessSchedulesAction.swift
+const NOW = +new Date(2027, 0, 4, 13, 15), HOUR = 3600000, WEEK = [1,2,3,4,5], ALL = [0,1,2,3,4,5,6];
+const R = (id, name, start, end, days, mode, on, night) => ({ id, name, start: start * 60, end: end * 60, days, mode, on, night: !!night, until: 0 });
+const work = on => R('work', 'Work mornings', 9, 12, WEEK, 'Work', on), study = () => R('study', 'Study', 14, 17, [0], 'Study', false), shift = () => R('shift', 'Night shift', 22.5, 6, [5,6], 'Sleep', false);
+const CASES = {
+  some: ['One on, two off', () => [work(true), study(), shift()]],
+  one: ['One on, one off', () => [work(true), shift()]],
+  none: ['Everything off', () => [work(false), study(), shift()]],
+  night: ['Also has a Brick Night', () => [R('wind', 'Wind down', 22, 7, ALL, 'Sleep', true, true), R('late', 'Weekend sleep-in', 23.5, 9, [5,6], 'Sleep', false, true), work(true), study(), shift()]],
+  full: ['Eight on, two off', () => [work(true), R('lunch', 'Lunch', 12, 13, WEEK, 'Offline', true), R('gym', 'Gym', 17, 18, [1,3,5], 'Workout', true), R('dinner', 'Dinner', 18, 19.5, ALL, 'Family', true), R('read', 'Reading', 20, 21, WEEK, 'Offline', true), R('bed', 'Bedtime', 22, 6.5, ALL, 'Sleep', true), R('class', 'Evening class', 19.5, 21, [2,4], 'Study', true), R('reset', 'Slow Sunday', 8, 11, [0], 'Offline', true), study(), shift()]] };
+
+/* C: which version is showing. S: what the person has done in it */
+let C = { kase: 'some', dl: true, bricked: false, snz: 'row' }, S;
+const fresh = () => ({ list: CASES[C.kase][1](), sheet: null, edit: null, len: 0, ask: false, tip: null });
+const by = id => S.list.find(r => r.id === id), start = (a, b) => a.start - b.start;
+const on = night => S.list.filter(r => r.on && (night == null || r.night === night)).sort(start), off = () => S.list.filter(r => !r.on).sort(start);
+const pool = r => r.night ? 'night' : 'brick';
+const roomFor = r => on(r.night).length < LIMIT[pool(r)];
+
+/* Formatters: ShortTimeFormatter, WeekdaysFormatter, SnoozeEndFormatter */
+const time = t => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(/\s/g, NB);
+const at = m => time(new Date(2026, 0, 1, 0, m));
+const days = d => d.length === 7 ? 'Everyday' : String(d) === String(WEEK) ? 'Weekdays' : d.map(i => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][i]).join(', ');
+const until = t => { const n = Math.round((new Date(t).setHours(0,0,0,0) - new Date(NOW).setHours(0,0,0,0)) / (24 * HOUR));
+  return `until ${time(t)}` + (n === 0 ? '' : n === 1 ? ' tomorrow' : ' on ' + new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })); };
+const LENGTHS = [['One hour', HOUR], ['One day', 24 * HOUR], ['One week', 168 * HOUR]];
+const when = r => `${at(r.start)} - ${at(r.end)}&nbsp; ·&nbsp; <span class="nw">${days(r.days)}</span>`;
+
+/* ── Words. Everything that changes with the number of routines or the deadline is here ── */
+const W = {
+  group: l => `Snooze replaces the on/off&nbsp;switch. ${C.dl ? (l.length === 1 ? 'To keep this one, turn it on by Feb&nbsp;3.' : 'To keep these, turn them on by Feb&nbsp;3.') : (l.length === 1 ? 'You can turn this one on&nbsp;anytime.' : 'You can turn these on&nbsp;anytime.')}`,
+  why: () => ['It’s easy to turn a routine off and forget to turn it back on. A snoozed routine starts again on its&nbsp;own.',
+    'When we tested this, more people kept using their&nbsp;routines.',
+    'To take a break, open a routine and tap Snooze. Pick an hour, a day or a&nbsp;week.'],
+  limit: r => `You’ve reached the ${LIMIT[pool(r)]} routine limit. Delete one to turn this&nbsp;on.`,
+  bricked: 'Not available while&nbsp;Bricked' };   // NotAvailableWhileBrickedTip.swift
+
+/* ── Page: RoutinesViewV2. Images: BrickV2Image and BrickNightHardware_isolatedDetailed, App/Resources/Assets.xcassets ── */
+const tip = id => S.tip === id ? `<div class="tip on t-body-sm" role="status">${C.bricked ? W.bricked : W.limit(by(id))}</div>` : '';
+const card = r => { const paused = r.on && r.until;
+  return `<div class="card ${r.on ? '' : 'off'}" data-flip="${r.id}"><button class="open" type="button" data-a="edit" data-v="${r.id}" aria-label="Edit ${r.name}"></button><div class="main">
+    <div class="top1"><div class="nm"><span class="t-label-lg">${r.name}</span>${CHEV}</div>${r.on ? '' : `<div class="act"><button class="btn sec xs" type="button" data-a="on" data-v="${r.id}" aria-label="Turn on ${r.name}">Turn on</button>${tip(r.id)}</div>`}</div>
+    <dl class="t-body-sm"><dt class="m">Active</dt><dd>${when(r)}</dd><dt class="m">Mode</dt><dd>${r.mode}</dd>${!r.on && C.kase === 'night' ? `<dt class="m">Device</dt><dd>${r.night ? 'Brick Night' : 'Brick'}</dd>` : ''}</dl></div>
+    ${paused ? `<button class="foot t-body-sm m" type="button" data-a="resume" data-v="${r.id}" aria-label="Paused ${until(r.until)}. End the pause">${PAUSE}<span>Paused ${until(r.until)}</span></button>` : ''}</div>`; };
+const section = night => { const l = on(night);
+  return `<div class="sect"><div class="sh-row" data-flip="h${+night}">${night ? '<img src="../assets/routines/brick-night.png" alt="">' : `<img src="../assets/home/brick-${C.bricked ? 'dark' : 'light'}.png" alt="">`}<span class="t-heading">${night ? 'Brick Night' : 'Brick'}</span><span class="btn sec xs">+ Add</span></div>
+    ${l.map(card).join('')}${!night && !l.length ? '<p class="t-body-sm m" data-flip="empty">No routines are&nbsp;on</p>' : ''}</div>`; };
+let V = 0;
+const group = () => { const l = off(); return !l.length ? '' : `<div class="sect"><div class="gh" data-flip="group"><div class="hd">${C.dl ? `<span class="hg-bare ${["", "s16", "s16 grey"][V]}">${HOURGLASS}</span>` : ''}<span class="t-heading">Turned off</span><button class="ib" type="button" data-a="why" aria-label="Why the on/off switch is gone">${INFO}</button></div><p class="t-body-sm m">${W.group(l)}</p></div>${l.map(card).join('')}</div>`; };
+const TABS = [['home', 'Brick'], ['routines', 'Routines'], ['activity', 'Activity'], ['settings', 'Settings']];
+const STATUS = `<div class="status"><span>1:15</span><div class="di"></div><div class="lv"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10" y="3" width="3.2" height="9" rx="1"/><rect x="15" y="0" width="3.2" height="12" rx="1"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="currentColor" opacity=".35" style="fill:none"/><rect x="2" y="2" width="20" height="9" rx="2.5"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".4"/></svg></div></div>`;
+const page = () => `${STATUS}<div class="bar"><span class="t-heading" role="heading" aria-level="2">Routines</span><span class="gbtn glass" role="img" aria-label="Snooze all routines">${CLOCK}</span></div>
+  <div class="scroll"><div class="secs">${C.kase === 'night' ? section(true) : ''}${section(false)}${group()}</div></div>
+  <div class="accessory glass t-label-sm">${C.bricked ? 'Tap to Unbrick' : 'Tap or hold to Brick'}</div>
+  <nav class="tabbar glass">${TABS.map(([i, t]) => `<div class="tab ${i === 'routines' ? 'sel' : ''}"><span>${ICONS[i]}</span><span>${t}</span></div>`).join('')}</nav>`;
+
+/* ── Sheets ── */
+const nav = t => `<div class="nav">${t}<button class="gbtn glass" type="button" data-a="close" aria-label="Close">${X}</button></div>`;
+const HUG = {
+  why: () => `${nav('Why the switch is gone')}<div class="why">${W.why().map(t => `<p class="t-body">${t}</p>`).join('')}</div><div class="acts"><button class="btn pri lg" type="button" data-a="close">Got it</button></div>`,   // laid out like OverlappingExplainerView.swift
+  snooze: () => `${nav('Snooze')}<div class="opts" role="radiogroup" aria-label="How long"><p class="t-body m">Your routine won’t Brick your phone until after your selected&nbsp;time.</p>
+    ${LENGTHS.map(([t, m], i) => `<button class="opt" type="button" role="radio" aria-checked="${S.len === i}" data-a="len" data-v="${i}"><span class="t-label">${t}</span><span class="t-body-sm m">${until(NOW + m).replace('u', 'U')}</span></button>`).join('')}</div>
+    <div class="acts"><button class="btn pri lg" type="button" data-a="snoozed">Snooze</button>${S.del ? '<button class="btn sec lg" type="button" data-a="ask">Delete this routine</button>' : by(S.edit).until ? '<button class="btn sec lg" type="button" data-a="unsnooze">End snooze</button>' : ''}</div>` };
+/* Ways to show snooze inside a routine. The buttons are SecondaryButtonStyle, large and extra small */
+const SNOOZE = {
+  row: r => `<button class="srow t-label-sm" type="button" data-a="snooze">${CLOCK}<span>${r.until ? `Snoozed ${until(r.until)}` : 'Snooze this routine'}</span>${CHEV}</button>`,
+  full: r => `<button class="btn sec lg snzb" type="button" data-a="snooze">${CLOCK}${r.until ? `Snoozed ${until(r.until)}` : 'Snooze this routine'}</button>`,
+  small: r => `<div class="srow has t-label-sm"><span>${r.until ? `Snoozed ${until(r.until)}` : 'Need a break?'}</span><button class="btn sec xs" type="button" data-a="snooze">${r.until ? 'Change' : 'Snooze'}</button></div>`,
+  side: () => '' };   // sits next to Save, below
+const EDIT = () => { const r = by(S.edit), row = (a, b) => `<div><span class="t-label-sm m">${a}</span><span class="t-label-sm">${b}</span></div>`, pill = (a, b) => row(a, b).replace('<div>', '<div class="pill">'), room = r.on || roomFor(r);
+  return `${nav('Edit schedule')}<div class="body">${pill('Name', r.name)}<div class="box">${row('Starts', at(r.start).toUpperCase())}${row('Ends', at(r.end).toUpperCase())}</div>${pill('Brick Mode', r.mode)}
+    <div class="days"><div><span class="t-label-sm m">Repeat</span><span class="t-body-sm m">${days(r.days)}</span></div><div>${[...'SMTWTFS'].map((d, i) => `<b class="${r.days.includes(i) ? 'on' : ''}">${d}</b>`).join('')}</div></div>
+    ${r.on ? SNOOZE[C.snz](r) : ''}</div>
+    <div class="end">${r.on ? (C.snz === 'side' ? `${r.until ? `<p class="t-body-sm m">Snoozed ${until(r.until)}</p>` : ''}<div class="pair"><button class="btn sec lg" type="button" data-a="snooze">${r.until ? 'Change snooze' : 'Snooze'}</button><button class="btn pri lg" type="button" data-a="close">Save</button></div>` : '<button class="btn pri lg" type="button" data-a="close">Save Schedule</button>')
+      : `${room ? '' : `<p class="t-body-sm m">${W.limit(r)}</p>`}<button class="btn pri lg" type="button" data-a="on" data-v="${r.id}" ${room ? '' : 'disabled'}>Turn on</button>`}<button class="del t-label-sm" type="button" data-a="delete">Delete Schedule</button></div>`; };
+const ALERT = () => `<h3>Delete “${by(S.edit).name}”?</h3><div><button type="button" data-a="no">Dismiss</button><button class="red" type="button" data-a="yes">Delete</button></div>`;
+
+/* ── Draw. Cards that move slide to their new place (brick-motion's Make room curve, at half its length because it answers a tap); new ones Enter ── */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const spots = () => new Map([...$('under').querySelectorAll('[data-flip]')].map(e => [e.dataset.flip, e.offsetTop]));
+const show = (el, dim, on) => { $(el).classList.toggle('on', on); $(dim).classList.toggle('on', on); $(el).inert = !on; };
+const draw = (move = false) => {
+  const was = spots(), top = $('under').querySelector('.scroll')?.scrollTop || 0, f = document.activeElement?.dataset;
+  const key = f?.a && $('phone').contains(document.activeElement) ? `[data-a="${f.a}"]${f.v ? `[data-v="${f.v}"]` : ''}` : null;
+  $('phone').classList.toggle('bricked', C.bricked); $('under').innerHTML = page();
+  const sc = $('under').querySelector('.scroll'); sc.scrollTop = top;
+  if (move && !calm.matches) $('under').querySelectorAll('[data-flip]').forEach(e => { const y = was.get(e.dataset.flip);
+    if (y == null) { e.animate([{ transform: 'translateY(30px)' }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(0.01,0.25,0.13,1)' }); e.animate([{ opacity: 0 }, { opacity: 1 }], 150); }
+    else if (y !== e.offsetTop) e.animate([{ transform: `translateY(${y - e.offsetTop}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.66,0,0.34,1)' }); });
+  if (S.edit) $('edit').innerHTML = EDIT();
+  if (S.sheet) { const o = $('hug').querySelector('.opts')?.scrollTop || 0; $('hug').innerHTML = HUG[S.sheet](); const l = $('hug').querySelector('.opts'); if (l) l.scrollTop = o; }
+  if (S.ask) $('alert').innerHTML = ALERT();
+  show('edit', 'dim1', !!S.edit); show('hug', 'dim2', !!S.sheet); show('alert', 'dim3', S.ask);
+  $('under').inert = !!(S.edit || S.sheet); if (S.sheet || S.ask) $('edit').inert = true;
+  if (key) $('phone').querySelector(key)?.focus({ preventScroll: true });
+  side(); };
+
+/* ── What taps do ── */
+const blocked = id => { if (!C.bricked && roomFor(by(id))) return false; S.tip = S.tip === id ? null : id; return true; };
+const closeTop = () => { if (S.ask) S.ask = false; else if (S.sheet) S.sheet = null; else S.edit = null; };
+const enable = id => { by(id).on = true; S.sheet = S.edit = null; draw(true);
+  const c = $('under').querySelector(`[data-flip="${id}"]`), s = $('under').querySelector('.scroll'); if (c.offsetTop < s.scrollTop + 116) s.scrollTo({ top: c.offsetTop - 130, behavior: calm.matches ? 'auto' : 'smooth' }); };
+const ACT = {
+  on: v => { if (!blocked(v)) { enable(v); return true; } },
+  edit: v => { if (!C.bricked) S.edit = v; },
+  close: closeTop, no: closeTop,
+  snooze: () => { S.sheet = 'snooze'; S.len = 0; S.del = false; },
+  why: () => { S.sheet = 'why'; },
+  unsnooze: () => { by(S.edit).until = 0; S.sheet = null; },
+  len: v => { S.len = +v; },
+  snoozed: () => { by(S.edit).until = NOW + LENGTHS[S.len][1]; S.sheet = S.edit = null; },
+  resume: v => { by(v).until = 0; },
+  delete: () => { const r = by(S.edit); if (r.on && !r.until) { S.sheet = 'snooze'; S.len = 0; S.del = true; } else S.ask = true; },   // the app offers snooze before deleting a running routine
+  ask: () => { S.sheet = null; S.ask = true; },
+  yes: () => { const id = S.edit; S.ask = false; S.edit = null; S.list = S.list.filter(r => r.id !== id); draw(true); return true; } };
+$('phone').addEventListener('click', e => { const b = e.target.closest('[data-a]'), t = S.tip;
+  if (!b) { if (e.target.classList.contains('dim') && e.target.id !== 'dim3') closeTop(); else if (t) S.tip = null; else return; return draw(); }
+  if (b.disabled) return; if (b.dataset.a !== 'on') S.tip = null;
+  if (!ACT[b.dataset.a](b.dataset.v)) draw(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.smap-lb') && (S.ask || S.sheet || S.edit)) { closeTop(); draw(); } });
+
+/* ── Sidebar ── */
+const btns = (id, opts, cur) => { $(id).innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${t}</button>`).join(''); };
+const side = () => { btns('cases', Object.entries(CASES).map(([k, c]) => [k, c[0]]), C.kase); btns('dls', [[true, 'Until Feb 3'], [false, 'For good']], C.dl); btns('snz', [['row', 'Row in the page'], ['full', 'Wide button in the page'], ['small', 'Small button in a row'], ['side', 'Next to Save']], C.snz); btns('bricks', [[false, 'Unbricked'], [true, 'Bricked']], C.bricked);
+  $('label').textContent = !off().length ? 'Nothing left turned off' : 'Tap Turn on, or tap a card to open it'; };
+const load = () => { S = fresh(); $('phone').classList.add('still'); draw(); $('under').querySelector('.scroll').scrollTop = 0; $('phone').offsetWidth; $('phone').classList.remove('still'); };
+const set = (id, key, parse = v => v) => $(id).addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; C[key] = parse(b.dataset.v); load(); $(id).querySelector(`[data-v="${b.dataset.v}"]`).focus(); });
+set('cases', 'kase'); set('dls', 'dl', v => v === 'true'); set('bricks', 'bricked', v => v === 'true');
+// the snooze button only shows inside a running routine, so this control opens one. It needs an Unbricked phone with something on
+$('snz').addEventListener('click', e => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; C.snz = v;
+  if (!(S.edit && by(S.edit).on && !S.sheet && !S.ask)) { C.bricked = false; if (!on().length) C.kase = 'some'; load(); S.edit = on()[0].id; }
+  draw(); $('snz').querySelector(`[data-v="${v}"]`).focus(); });
+$('reset').addEventListener('click', load);
+
+/* ── Screen map. Keep this in step with the prototype ── */
+const NODES = [
+  { id: 'page', col: 0, row: 0, title: 'Turned off group', desc: 'Turned-off routines stay on the page, faded, under the running ones.', functionality: ['Turn on works in one tap.', 'Tapping a card opens it.', 'The info icon opens the reason, for anyone who wants it. It works while Bricked too.', 'Brick and Brick Night routines share the group.'], logic: 'show group if off.count > 0\ndeadline == none → no hourglass\nBricked → tooltip on Turn on' },
+  { id: 'turned-on', col: 1, row: 0, title: 'One turned on', setup: s => { s.list.find(r => r.id === 'shift').on = true; }, desc: 'The card moves up to the running routines.', functionality: ['Nothing can be turned off again, only snoozed or deleted.'], logic: 'isEnabled = true\noff.count == 0 → remove group' },
+  { id: 'open-off', col: 2, row: 0, title: 'Open a turned-off routine', setup: s => { s.edit = 'study'; }, desc: 'Check the times before turning it on, or delete it.', functionality: ['Turn on replaces Save Schedule.', 'Delete asks first and skips the snooze offer.'], logic: 'isEnabled == false\n→ primary = Turn on\n→ no Snooze Schedule' },
+  { id: 'limit', col: 3, row: 0, title: 'At the limit', cfg: { kase: 'full' }, setup: s => { s.tip = 'shift'; }, scroll: 1, desc: 'Eight already running, so nothing can be turned on yet.', functionality: ['Tapping Turn on explains why.', 'Deleting a running routine makes room.'], logic: 'on.count >= 8 → tooltip\ncleanup must stop archiving off routines, or this state can’t exist' },
+  { id: 'why', col: 0, row: 1, title: 'Why the switch is gone', setup: s => { s.sheet = 'why'; }, desc: 'The longer explanation, only for people who ask.', functionality: ['Got it and Close do the same thing.', 'The deadline stays on the page, not only here.'], logic: 'opens only from the info icon, never by itself' },
+  { id: 'run', col: 1, row: 1, title: 'Open a running routine', setup: s => { s.edit = 'work'; }, desc: 'Edit it, snooze it or delete it.', functionality: ['Snooze this routine opens the snooze sheet.', 'Delete still offers snooze first.'], logic: 'show snooze if isEnabled\nBricked → can’t open' },
+  { id: 'run-snooze', col: 2, row: 1, title: 'Snooze one routine', setup: s => { s.edit = 'work'; s.sheet = 'snooze'; }, desc: 'Pick how long.', functionality: ['One hour is picked at first.', 'If it’s already snoozed, End snooze shows too.'], logic: 'snoozedUntil = now + length' },
+  { id: 'run-done', col: 3, row: 1, title: 'Routine snoozed', setup: s => { s.list.find(r => r.id === 'work').until = NOW + HOUR; }, desc: 'The card says when it starts again.', functionality: ['Tapping the footer ends the snooze.', 'Opening the routine shows the end time and lets you change it.'], logic: 'now >= snoozedUntil → footer goes' } ];
+const EDGES = [
+  { from: 'page', to: 'turned-on', label: 'Turn on' }, { from: 'page', to: 'open-off', label: 'Tap a card', route: 'over', lift: 60 }, { from: 'page', to: 'limit', label: 'If 8 are running', auto: true, route: 'over', lift: 130 },
+  { from: 'page', to: 'why', label: 'Tap the info icon', route: 'v' }, { from: 'page', to: 'run', label: 'Tap a running card' }, { from: 'run', to: 'run-snooze', label: 'Snooze' }, { from: 'run-snooze', to: 'run-done', label: 'Snooze' } ];
+const BASE = { kase: 'some', dl: true, bricked: false, snz: 'row' };
+const snap = n => { const c = C, s = S; C = { ...BASE, ...n.cfg }; S = fresh(); n.setup?.(S);
+  const h = page().replace('class="secs"', n.scroll ? 'class="secs" style="margin-top:-1010px"' : 'class="secs"') + (S.edit ? `<div class="dim on"></div><div class="sheet big on">${EDIT()}</div>` : '') + (S.sheet ? `<div class="dim d2 on"></div><div class="sheet hug on">${HUG[S.sheet]()}</div>` : '');
+  C = c; S = s; return h; };
+let map = null;
+const openMap = () => { if (map) return map.redraw();
+  map = ScreenMap.mount({ container: $('mapHost'), phone: { width: 402, height: 874 }, phoneClass: 'phone', rowGap: 140, origins: { new: 'New first pass' }, originShort: { new: 'New' },
+    nodes: NODES.map(n => ({ ...n, origin: 'new', render: () => snap(n) })), edges: EDGES,
+    mountLive: (n, host) => { const keep = C, wrap = $('phoneWrap'); C = { ...BASE, ...n.cfg }; S = fresh(); n.setup?.(S); draw(); if (n.scroll) $('under').querySelector('.scroll').scrollTop = 1e4;
+      const restore = ScreenMap.fitPhone(wrap, host, { width: 402, height: 874 });
+      return () => { restore(); $('phoneHome').appendChild(wrap); C = keep; S = fresh(); draw(); }; } });
+  requestAnimationFrame(() => map.fit()); };
+const view = v => { document.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.view === v)); $('v-proto').hidden = v === 'map'; $('v-map').hidden = v !== 'map';
+  if (v === 'map') { openMap(); } else { load(); fit(); } };
+document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => view(t.dataset.view)));
+
+// scale the phone to fit the content area (never up). 64 = the content padding, 24 = room for the bezel and shadow
+const fit = () => { const w = $('wrap'), c = $('content'); if (!c.clientHeight) return; w.style.zoom = 1;
+  w.style.zoom = Math.min(1, (c.clientHeight - 116) / (w.offsetHeight + 24), (c.clientWidth - 64) / (w.offsetWidth + 24)); };
+addEventListener('resize', fit);
+
+// links can open a version: ?case=full&keep=1&bricked=1&snooze=full, or ?view=map
+const q = new URLSearchParams(location.search); if (CASES[q.get('case')]) C.kase = q.get('case'); if (q.has('keep')) C.dl = false; if (q.has('bricked')) C.bricked = true; if (SNOOZE[q.get('snooze')]) C.snz = q.get('snooze');
+load(); fit(); if (q.get('view') === 'map') view('map');
+</script>
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Small</button>
+  <button class="proto-picker-item">Smaller</button>
+  <button class="proto-picker-item">Smaller, grey</button>
+</nav>
+<script>{
+const variants = ['small', 'smaller', 'grey'];
+// `variants` is an array of render functions, one per variant, in picker order.
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+function mount(i) { V = i; draw(); }
+
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  history.replaceState(null, '', url);
+  mount(i);
+}
+
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+// Enable the slide only after first paint, so load doesn't animate.
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+}</script>
+</body>
+</html>
