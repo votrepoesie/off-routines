@@ -36,7 +36,7 @@ Checked in `origin/main` at `2b4398af`:
 
 ## Candidate directions
 
-Claude's proposal, Dec 29. Not agreed with anyone yet. A and B are in `prototypes/off-routines.html`, with controls for whose routines, the Feb 3 deadline and a Bricked phone. The version with C is in `explorations/off-routines-three-directions.html`.
+**Going with B**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/off-routines.html`, with controls for whose routines, the Feb 3 deadline, where snooze sits and a Bricked phone. Earlier rounds: `explorations/off-routines-two-directions.html` (A and B) and `explorations/off-routines-three-directions.html` (A, B and C).
 
 - **A. Quiet line and sheet.** Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
 - **B. Off routines stay on the page.** A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
@@ -47,13 +47,18 @@ Claude's proposal, Dec 29. Not agreed with anyone yet. A and B are in `prototype
 By the team:
 - No snooze longer than 7 days for now ("strongly leaning", Bryce, Dec 28).
 
+By Vivian and Bryce, squad check-in, Dec 30:
+- The copy says snooze replaces the on/off switch, then to turn routines on by a date to keep them.
+- The date stays on the Routines page. The reasons for the change go behind an info icon, so only people who want them see them.
+- People can snooze one routine from inside it, not from the Routines page. Delete still offers snooze, but isn't the only way in. Revisit if people complain.
+- An icon hints that the group is going away: an hourglass, not a clock (clocks mean other things in the app) and not an alert.
+
 By Vivian, Dec 29:
 - If there's a deadline, the copy gives the date ("by Feb 3"). "30 days" and a day countdown were both tried and dropped.
 
 In Bryce's mockup, still open to change:
 - Say "snooze", not "pause".
 - Nothing opens by itself, and there's no last reminder before Feb 3.
-- "Snooze Schedule" is a link inside the open routine, above "Delete Schedule".
 
 ## Open questions
 
@@ -64,5 +69,6 @@ In Bryce's mockup, still open to change:
 - Can people turn one back on while Bricked? Routines can't be edited then.
 - Brick Night: the off windows need the same treatment. The mockup shows only Brick routines.
 - Does the line or group show for people whose routines are all off? They're the most likely to think everything was deleted.
-- Can people find snooze for one routine? Without the switch it's hidden inside the routine.
+- Where does snooze sit inside a routine: a row under the days, the word "Snooze" at the top left, or a clock icon at the top left? All three are in the prototype. Claude expects the row to be easiest to find and use, and the clock hardest, because the same icon means "Snooze all routines" on the Routines page. Not tested yet.
+- The app has no hourglass icon. The one in the prototype is drawn to match the app's clock and needs adding to the design system.
 - Android: the test was iOS only.
