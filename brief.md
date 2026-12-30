@@ -36,11 +36,11 @@ Checked in `origin/main` at `2b4398af`:
 
 ## Candidate directions
 
-**Going with B**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/off-routines.html`, with controls for whose routines, the Feb 3 deadline, where snooze sits and a Bricked phone. Earlier rounds: `explorations/off-routines-two-directions.html` (A and B) and `explorations/off-routines-three-directions.html` (A, B and C).
+**Going with the turned-off group**, the one we're preparing to hand off the week of Jan 4. Bryce prefers it to the original mockup (Dec 30). It's in `prototypes/off-routines.html`, with controls for examples of different users and a Bricked phone. The flow is in Paper ([Flow](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa1)), along with every round and why ([Iterations](https://app.paper.design/file/01MB43528BEPAK4BJ879CYJQ8W/Pa2)). They replace the prototype's screen map. Earlier rounds: `explorations/off-routines-two-directions.html` (quiet line and turned-off group) and `explorations/off-routines-three-directions.html` (those two and the one-time sheet).
 
-- **A. Quiet line and sheet.** Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
-- **B. Off routines stay on the page.** A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
-- ~~**C. Tell people once.**~~ Dropped by Vivian, Dec 29. A sheet that opened by itself on the first visit after the update.
+- **Quiet line.** Opens a sheet. Bryce's mockup with clearer words: say they're off, and that the switch is gone. Smallest change to the page. Leaves people to notice the line.
+- **Turned-off group.** Off routines stay on the page. A "Turned off" group under the running ones: faded cards, one line on why, and "Turn on" on each. People see their own routines, so nothing looks deleted. Closest to PJ's second idea. Longer page for people with many.
+- ~~**One-time sheet.**~~ Dropped by Vivian, Dec 29. A sheet that opened by itself on the first visit after the update.
 
 ## Already decided
 
@@ -53,8 +53,19 @@ By Vivian and Bryce, squad check-in, Dec 30:
 - People can snooze one routine from inside it, not from the Routines page. Delete still offers snooze, but isn't the only way in. Revisit if people complain.
 - An icon hints that the group is going away: an hourglass, not a clock (clocks mean other things in the app) and not an alert.
 
+By Vivian, Dec 30:
+- Turned-off routines are phased out for certain. Keeping them for good was considered and dropped.
+
+By Vivian, Dec 30, inside a routine:
+- Snooze is a wide grey button under Save, labelled "Snooze Schedule" to match Save Schedule and Delete Schedule. No icon. Once snoozed it says when it ends ("Snoozed until 2:15 pm").
+- Why a button: snoozing is an action that doesn't need saving, so it should look different from the settings above it.
+- Why under Save: it was fully visible in all 96 layout tests, against 48 of 96 under the days, where small phones cut it off or hide it. This was tested in the HTML rebuild, not the real app, and not with people.
+- It makes three buttons in a stack, which Vivian and Bryce were unsure about in the check-in. Bryce hasn't seen this version yet.
+- For the build: long snooze dates wrap at large text sizes, so the label needs 12 of space above and below. The app's `SecondaryButtonStyle` doesn't add that itself.
+- Dropped: a row, a small button, next to Save, next to Delete (made Delete as strong as Snooze), top left, the top of the page (name and times come first), under the days. Earlier versions: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
+
 By Vivian, Dec 29:
-- If there's a deadline, the copy gives the date ("by Feb 3"). "30 days" and a day countdown were both tried and dropped.
+- The copy gives the date ("by Feb 3"). "30 days" and a day countdown were both tried and dropped.
 
 In Bryce's mockup, still open to change:
 - Say "snooze", not "pause".
@@ -62,16 +73,12 @@ In Bryce's mockup, still open to change:
 
 ## Open questions
 
-- **Do off routines need to be deleted at all?** Without a switch nobody can turn more off, so the group only shrinks. Dropping the deadline removes the harshest part of the message.
 - Does Feb 3 still work if the rollout moves, or for people who update late? Someone who updates on Feb 1 gets two days.
 - What happens when someone already has 8 running and wants one back?
 - Turning on a routine whose time is now: does it Brick right away?
 - Can people turn one back on while Bricked? Routines can't be edited then.
 - Brick Night: the off windows need the same treatment. The mockup shows only Brick routines.
 - Does the line or group show for people whose routines are all off? They're the most likely to think everything was deleted.
-- Where does the wide snooze button go inside a routine: under Save, or under the days? Leaning towards under Save, to settle with Bryce. Both are in the prototype (Dec 30), which opens on under Save. There it was fully visible in all 96 layout tests, against 48 of 96 under the days, where small phones cut it off or hide it. Under Save makes three buttons in a stack, which Vivian and Bryce were unsure about in the check-in. Sharing a row with Delete was tried and dropped: it made Delete as strong as Snooze. Earlier versions, including the row: `explorations/off-routines-snooze-top-left.html` and `explorations/off-routines-snooze-four-buttons.html`.
-  - Vivian prefers the wide button (Dec 30): it looks different from the settings above it, because snoozing is an action and doesn't need saving. The prototype opens on it.
-  - Layout stress test, Dec 30 (HTML rebuild, not the real app): the row wraps cleanly; the wide button's text nearly touched its edges when it wrapped, fixed by giving the label 12 of space above and below. The app's `SecondaryButtonStyle` doesn't add that itself. Under the days, both are cut off or hidden until you scroll on an iPhone SE. At the top of the page, both were visible in every case, but Vivian ruled that out (Dec 30): the name and times come first. If snooze ends up under the days, it goes above the "Overlapping schedules" banner. No people have tested either.
 - If someone edits a routine and then snoozes it before saving, are the edits lost? In the app, starting a snooze from Delete closes the page without saving. To confirm with Mark.
 - The "Overlapping schedules" banner still says "If both are on" and "If multiple are on", which needs new words once there's no switch.
 - The app has no hourglass icon. The one in the prototype is drawn to match the app's clock and needs adding to the design system.
